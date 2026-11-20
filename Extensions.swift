@@ -51,7 +51,7 @@ extension String {
         return self.range(of: find, options: NSString.CompareOptions.caseInsensitive) != nil
     }
     
-    /*
+    
      
      // TODO: move this to UserInfo
     
@@ -59,12 +59,12 @@ extension String {
         
         var cleanString = self
         
-        let domain = defaults.string(forKey: Preferences.aDDomain) ?? ""
-        let fullName = defaults.string(forKey: Preferences.displayName)?.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? ""
+        let domain = DefaultsOverride.standardOverride.string(forKey: PrefKeys.aDDomain.rawValue) ?? ""
+        let fullName = DefaultsOverride.standardOverride.string(forKey: PrefKeys.displayName.rawValue)?.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? ""
         let serial = getSerial().addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? ""
-        let shortName = defaults.string(forKey: Preferences.userShortName) ?? ""
-        let upn = defaults.string(forKey: Preferences.userUPN) ?? ""
-        let email = defaults.string(forKey: Preferences.userEmail) ?? ""
+        let shortName = DefaultsOverride.standardOverride.string(forKey: PrefKeys.userShortName.rawValue) ?? ""
+        let upn = DefaultsOverride.standardOverride.string(forKey: PrefKeys.userUPN.rawValue) ?? ""
+        let email = DefaultsOverride.standardOverride.string(forKey: PrefKeys.userEmail.rawValue) ?? ""
         
         cleanString = cleanString.replacingOccurrences(of: "<<domain>>", with: domain)
         cleanString = cleanString.replacingOccurrences(of: "<<fullname>>", with: fullName)
@@ -76,6 +76,6 @@ extension String {
         return cleanString //.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
         
     }
- */
+ 
     
 }
