@@ -1,3 +1,10 @@
+## tag-6.0(9264) (2026-12-01)
+
+*  started keychain password update checking [View](https://github.com/twocanoes/xcreds/commit/a61e1a817924d3561f9dba46f9b2ee4909bbfebe)
+*  added ability to read admin password from stdin; bumped version to 6.0 [View](https://github.com/twocanoes/xcreds/commit/ae599a1679cc09fbcada2bac112e6bccf72afe1a)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/59c70612647bb80ffcf43fd4f2f3472ee7440e23)
+
+
 ## tag-5.10(9263) (2026-11-19)
 
 *  fixed refresh token check [View](https://github.com/twocanoes/xcreds/commit/5b2d67cdd3ccad2227e8e8c2cc0baa3a5fd78a41)
