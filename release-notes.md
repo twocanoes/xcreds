@@ -1,3 +1,9 @@
+## tag-5.10(9263) (2026-11-19)
+
+*  fixed refresh token check [View](https://github.com/twocanoes/xcreds/commit/5b2d67cdd3ccad2227e8e8c2cc0baa3a5fd78a41)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/a0c4c5791626813b091442009a9a25ed0d25b009)
+
+
 ## tag-5.10(9262) (2026-11-18)
 
 *  fixed issue with ROPG and accessToken [View](https://github.com/twocanoes/xcreds/commit/e29a1a324aec41ecc649b35e14ffb41dd77f8742)
