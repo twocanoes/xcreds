@@ -629,6 +629,9 @@ class MainController: NSObject, UpdateCredentialsFeedbackProtocol {
         case .OffDomain:
             TCSLogWithMark("Off domain so not prompting")
 
+        case .ClockSkew:
+            TCSLogWithMark("Clock skew so not prompting")
+
         case .UnknownPrincipal:
             TCSLogWithMark("UnknownPrincipal so not prompting")
 

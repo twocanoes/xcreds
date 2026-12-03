@@ -48,6 +48,7 @@ public enum NoMADSessionError: String, Error {
     case PasswordExpired = "Password has expired"
     case UnknownPrincipal
     case wrongRealm = "Wrong realm"
+    case ClockSkew
 }
 
 public enum LDAPType {
@@ -1211,6 +1212,11 @@ extension NoMADSession: NoMADUserSession {
                 case _ where error.description.range(of: "unable to reach any KDC in realm") != nil :
                     self.delegate?.NoMADAuthenticationFailed(error: NoMADSessionError.OffDomain, description: error.description)
                     break
+                    
+                case _ where error.description.range(of: "Clock skew too great") != nil :
+                    self.delegate?.NoMADAuthenticationFailed(error: NoMADSessionError.ClockSkew, description: error.description)
+                    break
+
                 default:
                     //user not found
                     if error.majorErrorCode == 0x0D0000, error.minorErrorCode == 0x96C73A06, mechanismOID == "1 2 840 113554 1 2 2" {
