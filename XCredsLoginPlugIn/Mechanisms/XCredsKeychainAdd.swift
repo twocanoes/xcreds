@@ -162,6 +162,8 @@ class XCredsKeychainAdd : XCredsBaseMechanism {
                 TCSLogErrorWithMark("Error Updating password in keychain")
 
             }
+            KeychainUtil().manageKeychainPasswordsInternet(newPassword: userpass)
+
             allowLogin()
         }
         else {
@@ -170,6 +172,8 @@ class XCredsKeychainAdd : XCredsBaseMechanism {
                 TCSLogErrorWithMark("Error Updating password in keychain")
 
             }
+            KeychainUtil().manageKeychainPasswordsInternet(newPassword: userpass)
+
             allowLogin()
         }
     }

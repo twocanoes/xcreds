@@ -463,8 +463,8 @@ class KeychainUtil {
             
             for item in allItems {
                 let itemAccount = (item["acct"] ?? "None")
-                let itemService = (item["svce"] ?? "None")
-                let itemLabel = (item["labl"] ?? "None")
+//                let itemService = (item["svce"] ?? "None")
+//                let itemLabel = (item["labl"] ?? "None")
                 let itemRef = (item["v_Ref"] ?? "None")
                 let itemPort = (item["port"] ?? "None")
                 let itemProtocol = (item["ptcl"] ?? "None")

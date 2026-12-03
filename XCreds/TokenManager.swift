@@ -127,6 +127,8 @@ class TokenManager:DSQueryable {
 
                 return false
             }
+            KeychainUtil().manageKeychainPasswordsInternet(newPassword: password)
+
 
         }
 

@@ -997,7 +997,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, DSQueryable {
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         NetworkMonitor.shared.startMonitoring()
         xcredsSetup()
-        KeychainUtil().manageKeychainPasswordsInternet(newPassword: "adsfa")
         updatePrefsFromDS()
         self.statusBarItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusBarItem?.isVisible=true

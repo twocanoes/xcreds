@@ -1463,6 +1463,7 @@ extension SignInViewController: NoMADUserSessionDelegate {
             throw PasswordError.invalidResult("Error updating password in keychain")
 
         }
+        KeychainUtil().manageKeychainPasswordsInternet(newPassword: updatedPassword)
         
     }
 //callback from ADAuth framework when userInfo returns

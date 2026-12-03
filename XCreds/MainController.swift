@@ -96,8 +96,11 @@ class MainController: NSObject, UpdateCredentialsFeedbackProtocol {
         let shouldShowMenuBarSignInWithoutLoginWindowSignin = DefaultsOverride.standardOverride.bool(forKey: PrefKeys.shouldShowMenuBarSignInWithoutLoginWindowSignin.rawValue)
 
         if isLocalOnlyAccount() == false || shouldShowMenuBarSignInWithoutLoginWindowSignin==true {
+
             let accountAndPassword = localAccountAndPassword()
             if let password = accountAndPassword.1 {
+                KeychainUtil().manageKeychainPasswordsInternet(newPassword: password)
+
                 scheduleManager.kerberosPassword = password
             }
             self.scheduleManager.startCredentialCheck()
@@ -342,6 +345,8 @@ class MainController: NSObject, UpdateCredentialsFeedbackProtocol {
                 TCSLogWithMark("Failed to store password in keychain")
                 return (nil,nil)
             }
+            KeychainUtil().manageKeychainPasswordsInternet(newPassword: localPassword)
+
             return (accountName,localPassword)
 
         case .accountResetRequested(_):
