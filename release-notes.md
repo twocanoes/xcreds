@@ -1,3 +1,9 @@
+## tag-6.0(9273) (2026-12-02)
+
+*  added new key to make mdm enabled users: shouldMakeMDMUser [View](https://github.com/twocanoes/xcreds/commit/36182c2fdc81d7558662f4fe378908d2e4fe2862)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/46c167cdd75ca0459afc95f860cf63e78f01fd81)
+
+
 ## tag-6.0(9266) (2026-12-02)
 
 *  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/8efb83724727761d805109c9a5b2b40bc5bc111a)
