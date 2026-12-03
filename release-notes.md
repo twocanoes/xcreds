@@ -1,3 +1,9 @@
+## tag-6.0(9274) (2026-12-02)
+
+*  XCreds unresponsive after extended system sleep #407 [View](https://github.com/twocanoes/xcreds/commit/3cfe4d75fde0335ec71f3c89f0799334507a1f45)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/d219f8e3f9003e166fb2e6f4c30333ad46f41216)
+
+
 ## tag-6.0(9273) (2026-12-02)
 
 *  added new key to make mdm enabled users: shouldMakeMDMUser [View](https://github.com/twocanoes/xcreds/commit/36182c2fdc81d7558662f4fe378908d2e4fe2862)
