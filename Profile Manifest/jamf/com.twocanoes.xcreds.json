@@ -1,6 +1,6 @@
 {
     "title": "XCreds (com.twocanoes.xcreds)",
-    "description": "XCreds 6.0 (9266) OAuth Settings",
+    "description": "XCreds 6.0 (9273) OAuth Settings",
     "properties": {
         "ADDomain": {
             "type": "string",
@@ -263,6 +263,19 @@
             ],
             "property_order": 110
         },
+        "shouldMakeMDMUser": {
+            "type": "boolean",
+            "title": "Should Make MDM User",
+            "default": false,
+            "description": "Make accounts MDM-enabled user accounts",
+            "links": [
+                {
+                    "rel": "More information",
+                    "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
+                }
+            ],
+            "property_order": 115
+        },
         "loginWindowWidth": {
             "type": "integer",
             "title": "Login Window Width",
@@ -273,7 +286,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 115
+            "property_order": 120
         },
         "loginWindowHeight": {
             "type": "integer",
@@ -285,7 +298,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 120
+            "property_order": 125
         },
         "loadPageTitle": {
             "type": "string",
@@ -298,7 +311,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 125
+            "property_order": 130
         },
         "loadPageInfo": {
             "type": "string",
@@ -311,7 +324,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 130
+            "property_order": 135
         },
         "shouldHideLoginWindowLogo": {
             "type": "boolean",
@@ -324,7 +337,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 135
+            "property_order": 140
         },
         "loginWindowLogoPath": {
             "type": "string",
@@ -337,7 +350,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 140
+            "property_order": 145
         },
         "loginWindowBackgroundImageURL": {
             "type": "string",
@@ -351,7 +364,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 145
+            "property_order": 150
         },
         "loginWindowBackgroundImageAlpha": {
             "type": "number",
@@ -364,7 +377,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 150
+            "property_order": 155
         },
         "loginWindowSecondaryMonitorsBackgroundImageURL": {
             "type": "string",
@@ -378,7 +391,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 155
+            "property_order": 160
         },
         "menuItemWindowBackgroundImageURL": {
             "type": "string",
@@ -391,7 +404,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 160
+            "property_order": 165
         },
         "menuItemWindowBackgroundImageAlpha": {
             "type": "number",
@@ -404,7 +417,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 165
+            "property_order": 170
         },
         "shouldLoginWindowBackgroundImageFillScreen": {
             "type": "boolean",
@@ -417,7 +430,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 170
+            "property_order": 175
         },
         "shouldLoginWindowSecondaryMonitorsBackgroundImageFillScreen": {
             "type": "boolean",
@@ -430,7 +443,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 175
+            "property_order": 180
         },
         "loginWindowSecondaryMonitorsBackgroundAlpha": {
             "type": "number",
@@ -443,7 +456,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 180
+            "property_order": 185
         },
         "shouldRemoveMenuItemAutoLaunch": {
             "type": "boolean",
@@ -456,7 +469,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 185
+            "property_order": 190
         },
         "shouldUseADNativePasswordChangeMenuItem": {
             "type": "boolean",
@@ -469,7 +482,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 190
+            "property_order": 195
         },
         "passwordChangeURL": {
             "type": "string",
@@ -482,7 +495,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 195
+            "property_order": 200
         },
         "redirectURI": {
             "type": "string",
@@ -495,7 +508,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 200
+            "property_order": 205
         },
         "shouldShowCloudLoginByDefault": {
             "type": "boolean",
@@ -508,7 +521,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 205
+            "property_order": 210
         },
         "refreshRateHours": {
             "type": "integer",
@@ -521,7 +534,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 210
+            "property_order": 215
         },
         "refreshRateMinutes": {
             "type": "integer",
@@ -534,7 +547,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 215
+            "property_order": 220
         },
         "scopes": {
             "type": "string",
@@ -547,7 +560,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 220
+            "property_order": 225
         },
         "shouldSetGoogleAccessTypeToOffline": {
             "type": "boolean",
@@ -560,7 +573,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 225
+            "property_order": 230
         },
         "googleHostDomain": {
             "type": "string",
@@ -572,7 +585,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 230
+            "property_order": 235
         },
         "shouldPromptForADPasswordChange": {
             "type": "boolean",
@@ -585,7 +598,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 235
+            "property_order": 240
         },
         "shouldShowSignInMenuItem": {
             "type": "boolean",
@@ -598,7 +611,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 240
+            "property_order": 245
         },
         "shouldSuppressLocalPasswordPrompt": {
             "type": "boolean",
@@ -611,7 +624,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 245
+            "property_order": 250
         },
         "shouldPreferLocalLoginInsteadOfCloudLogin": {
             "type": "boolean",
@@ -624,7 +637,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 250
+            "property_order": 255
         },
         "shouldVerifyPasswordWithRopg": {
             "type": "boolean",
@@ -637,7 +650,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 255
+            "property_order": 260
         },
         "shouldUseBasicAuthWithROPG": {
             "type": "boolean",
@@ -650,7 +663,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 260
+            "property_order": 265
         },
         "ropgClientID": {
             "type": "string",
@@ -662,7 +675,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 265
+            "property_order": 270
         },
         "ropgClientSecret": {
             "type": "string",
@@ -674,7 +687,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 270
+            "property_order": 275
         },
         "shouldUseROPGForLoginWindowLogin": {
             "type": "boolean",
@@ -687,7 +700,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 275
+            "property_order": 280
         },
         "shouldUseROPGForMenuLogin": {
             "type": "boolean",
@@ -700,7 +713,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 280
+            "property_order": 285
         },
         "shouldUseROPGForPasswordChangeChecking": {
             "type": "boolean",
@@ -713,7 +726,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 285
+            "property_order": 290
         },
         "shouldUseLDAPForPasswordChangeChecking": {
             "type": "boolean",
@@ -726,7 +739,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 290
+            "property_order": 295
         },
         "resource": {
             "type": "string",
@@ -738,7 +751,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 295
+            "property_order": 300
         },
         "ropgResponseValue": {
             "type": "string",
@@ -751,7 +764,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 300
+            "property_order": 305
         },
         "hideIfPathExists": {
             "type": "string",
@@ -763,7 +776,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 305
+            "property_order": 310
         },
         "aliasName": {
             "type": "string",
@@ -775,7 +788,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 310
+            "property_order": 315
         },
         "autoRefreshLoginTimer": {
             "type": "integer",
@@ -788,7 +801,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 315
+            "property_order": 320
         },
         "cloudLoginText": {
             "type": "string",
@@ -801,7 +814,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 320
+            "property_order": 325
         },
         "shouldShowAboutMenu": {
             "type": "boolean",
@@ -814,7 +827,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 325
+            "property_order": 330
         },
         "shouldSkipFileVaultLogin": {
             "type": "boolean",
@@ -827,7 +840,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 330
+            "property_order": 335
         },
         "shouldSkipFileVaultLoginAdmin": {
             "type": "boolean",
@@ -840,7 +853,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 335
+            "property_order": 340
         },
         "shouldShowMenuBarSignInWithoutLoginWindowSignin": {
             "type": "boolean",
@@ -853,7 +866,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 340
+            "property_order": 345
         },
         "refreshBannerText": {
             "type": "string",
@@ -866,7 +879,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 345
+            "property_order": 350
         },
         "shouldShowRefreshBanner": {
             "type": "boolean",
@@ -879,7 +892,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 350
+            "property_order": 355
         },
         "shouldShowConfigureWifiButton": {
             "type": "boolean",
@@ -892,7 +905,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 355
+            "property_order": 360
         },
         "shouldShowShutdownButton": {
             "type": "boolean",
@@ -905,7 +918,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 360
+            "property_order": 365
         },
         "shouldShowRestartButton": {
             "type": "boolean",
@@ -918,7 +931,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 365
+            "property_order": 370
         },
         "shouldShowSystemInfoButton": {
             "type": "boolean",
@@ -931,7 +944,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 370
+            "property_order": 375
         },
         "shouldShowPreferencesOnStart": {
             "type": "boolean",
@@ -944,7 +957,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 375
+            "property_order": 380
         },
         "shouldPromptForMigration": {
             "type": "boolean",
@@ -957,7 +970,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 380
+            "property_order": 385
         },
         "shouldAllowKeyComboForMacLoginWindow": {
             "type": "boolean",
@@ -970,7 +983,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 385
+            "property_order": 390
         },
         "keyCodeForLoginWindowChange": {
             "type": "integer",
@@ -982,7 +995,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 390
+            "property_order": 395
         },
         "shouldShowMacLoginButton": {
             "type": "boolean",
@@ -995,7 +1008,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 395
+            "property_order": 400
         },
         "shouldShowLocalOnlyCheckbox": {
             "type": "boolean",
@@ -1008,7 +1021,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 400
+            "property_order": 405
         },
         "usernamePlaceholder": {
             "type": "string",
@@ -1020,7 +1033,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 405
+            "property_order": 410
         },
         "passwordPlaceholder": {
             "type": "string",
@@ -1032,7 +1045,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 410
+            "property_order": 415
         },
         "shouldShowSupportStatus": {
             "type": "boolean",
@@ -1045,7 +1058,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 415
+            "property_order": 420
         },
         "shouldShowQuitMenu": {
             "type": "boolean",
@@ -1058,7 +1071,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 420
+            "property_order": 425
         },
         "shouldShowVersionInfo": {
             "type": "boolean",
@@ -1071,7 +1084,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 425
+            "property_order": 430
         },
         "showDebug": {
             "type": "boolean",
@@ -1084,7 +1097,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 430
+            "property_order": 435
         },
         "username": {
             "type": "string",
@@ -1096,7 +1109,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 435
+            "property_order": 440
         },
         "KeychainReset": {
             "type": "boolean",
@@ -1109,7 +1122,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 440
+            "property_order": 445
         },
         "PasswordOverwriteSilent": {
             "type": "boolean",
@@ -1122,7 +1135,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 445
+            "property_order": 450
         },
         "HideExpiration": {
             "type": "boolean",
@@ -1135,7 +1148,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 450
+            "property_order": 455
         },
         "localAdminUserName": {
             "type": "string",
@@ -1147,7 +1160,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 455
+            "property_order": 460
         },
         "localAdminPassword": {
             "type": "string",
@@ -1159,7 +1172,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 460
+            "property_order": 465
         },
         "accountLockedPasswordDialogTitle": {
             "type": "string",
@@ -1172,7 +1185,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 465
+            "property_order": 470
         },
         "shouldSkipSettingSecureTokenForAdmin": {
             "type": "boolean",
@@ -1185,7 +1198,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 470
+            "property_order": 475
         },
         "shouldHideSecureTokenStatus": {
             "type": "boolean",
@@ -1198,7 +1211,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 475
+            "property_order": 480
         },
         "accountLockedPasswordDialogText": {
             "type": "string",
@@ -1211,7 +1224,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 480
+            "property_order": 485
         },
         "resetPasswordDialogTitle": {
             "type": "string",
@@ -1224,7 +1237,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 485
+            "property_order": 490
         },
         "systemInfoButtonTitle": {
             "type": "string",
@@ -1237,7 +1250,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 490
+            "property_order": 495
         },
         "verifyPassword": {
             "type": "boolean",
@@ -1250,7 +1263,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 495
+            "property_order": 500
         },
         "shouldDetectNetworkToDetermineLoginWindow": {
             "type": "boolean",
@@ -1263,7 +1276,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 500
+            "property_order": 505
         },
         "idpHostName": {
             "type": "string",
@@ -1275,7 +1288,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 505
+            "property_order": 510
         },
         "idpHostNames": {
             "type": "array",
@@ -1284,7 +1297,7 @@
             },
             "title": "IDP Host Names",
             "description": "array of hostnames of the page that has the password field.",
-            "property_order": 510
+            "property_order": 515
         },
         "AdditionalADDomains": {
             "type": "array",
@@ -1293,7 +1306,7 @@
             },
             "title": "Additional AD Domains",
             "description": "array of additional AD domains to accept",
-            "property_order": 515
+            "property_order": 520
         },
         "ccidSlotName": {
             "type": "string",
@@ -1305,7 +1318,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 520
+            "property_order": 525
         },
         "shouldAllowLoginCardSetup": {
             "type": "boolean",
@@ -1318,7 +1331,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 525
+            "property_order": 530
         },
         "adUserAttributesToAddToLocalUserAccount": {
             "type": "array",
@@ -1327,7 +1340,7 @@
             },
             "title": "AD User Attributes To Add To Local User Account",
             "description": "array of AD user attributes to add to local directory user account",
-            "property_order": 530
+            "property_order": 535
         },
         "passwordElementID": {
             "type": "string",
@@ -1339,7 +1352,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 535
+            "property_order": 540
         },
         "map_firstname": {
             "type": "string",
@@ -1352,7 +1365,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 540
+            "property_order": 545
         },
         "map_lastname": {
             "type": "string",
@@ -1365,7 +1378,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 545
+            "property_order": 550
         },
         "map_fullname": {
             "type": "string",
@@ -1378,7 +1391,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 550
+            "property_order": 555
         },
         "map_username": {
             "type": "string",
@@ -1391,7 +1404,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 555
+            "property_order": 560
         },
         "map_fullusername": {
             "type": "string",
@@ -1404,7 +1417,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 560
+            "property_order": 565
         },
         "map_uid": {
             "type": "string",
@@ -1416,7 +1429,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 565
+            "property_order": 570
         },
         "primaryGroupID": {
             "type": "string",
@@ -1429,7 +1442,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 570
+            "property_order": 575
         },
         "map_password_expiry": {
             "type": "string",
@@ -1442,7 +1455,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 575
+            "property_order": 580
         },
         "settingsOverrideScriptPath": {
             "type": "string",
@@ -1455,7 +1468,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 580
+            "property_order": 585
         },
         "upnSuffixToDomainMappings": {
             "type": "array",
@@ -1476,7 +1489,7 @@
             },
             "title": "UPN Suffix To Domain Mappings",
             "description": "In some Active Directory environments, users do not use username@domain to login; they use a UPN suffix to make the username easier to use. This setting maps the UPN suffix to the correct AD domain name. For example, if you have an AD domain of foo.com but want users to sign in as user@bar.com, a UPN suffix of foo.com is created in AD and the user account is set to user@foo.com. This setting then would map foo.com to bar.com by setting the key upn to foo.com and the domain key to bar.com.",
-            "property_order": 585
+            "property_order": 590
         },
         "menuItems": {
             "type": "array",
@@ -1511,7 +1524,7 @@
             },
             "title": "Menu Items",
             "description": "Menu Items",
-            "property_order": 590
+            "property_order": 595
         },
         "Shares": {
             "type": "array",
@@ -1547,21 +1560,21 @@
             },
             "title": "Shares",
             "description": "Add menu item and mount/automount shares",
-            "property_order": 595
+            "property_order": 600
         },
         "HomeMountEnabled": {
             "type": "boolean",
             "title": "Home Mount Enabled",
             "default": true,
             "description": "Show and mount home directory from AD profile if defined.",
-            "property_order": 600
+            "property_order": 605
         },
         "HomeAppendDomain": {
             "type": "boolean",
             "title": "Home Append Domain",
             "default": false,
             "description": "Append the domain name to the share defined in the profile.",
-            "property_order": 605
+            "property_order": 610
         },
         "shareMenuItemName": {
             "type": "string",
@@ -1573,7 +1586,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 610
+            "property_order": 615
         },
         "shouldAllowEmptyLocalPassword": {
             "type": "boolean",
@@ -1586,7 +1599,7 @@
                     "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
                 }
             ],
-            "property_order": 615
+            "property_order": 620
         }
     }
 }
