@@ -629,6 +629,9 @@ class XCredsCreateUser: XCredsBaseMechanism {
         }
         
         
+        if DefaultsOverride.standardOverride.bool(forKey: PrefKeys.shouldMakeMDMUser.rawValue) == true {
+            attrs[kODAttributeTypeCopyTimestamp] = ["-"]
+        }
         if let signInTime = getHint(type: .networkSignIn) {
             attrs[kODAttributeNetworkSignIn] = [signInTime]
         }
