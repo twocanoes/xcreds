@@ -1,3 +1,8 @@
+## tag-5.11(9265) (2026-12-07)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/fc79d71f59ab827b62d77a2dab3158f7f43648d2)
+
+
 ## tag-5.11(9264) (2026-12-07)
 
 *  started keychain password update checking [View](https://github.com/twocanoes/xcreds/commit/a61e1a817924d3561f9dba46f9b2ee4909bbfebe)
