@@ -509,13 +509,13 @@ extension xcreds:DSQueryable {
     struct SetAdminUser:ParsableCommand {
         static var configuration = CommandConfiguration(abstract: "Set the current admin user used for resetting keychain.")
 
-        @Option(help: "Update Admin username")
+        @Option(help: "admin username")
         var adminusername:String
 
-        @Option(help: "Update Admin password")
+        @Option(help: "admin password")
         var adminpassword:String?
 
-        @Option(help: "Update Admin path to password")
+        @Option(help: "Path to a file containing the admin password. If '-' is specified for the path, the password is read from stdin.")
         var adminpasswordpath:String?
 
         
@@ -529,6 +529,14 @@ extension xcreds:DSQueryable {
             if let adminPassword = adminpassword {
                 password = adminPassword
             }
+            else if let adminpasswordpath = adminpasswordpath, adminpasswordpath=="-" {
+                let p = readLine(strippingNewline: true)
+                if let p = p {
+                    password = p
+                }
+                
+            }
+
             else if let adminpasswordpath = adminpasswordpath, let fileContents=FileManager.default.contents(atPath: adminpasswordpath), let passwordFromFile = String(data:fileContents,encoding: .utf8){
                 password=passwordFromFile.replacingOccurrences(of: "\n", with: "")
             }
@@ -989,7 +997,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, DSQueryable {
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         NetworkMonitor.shared.startMonitoring()
         xcredsSetup()
-        
         updatePrefsFromDS()
         self.statusBarItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusBarItem?.isVisible=true
