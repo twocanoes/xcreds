@@ -1,3 +1,9 @@
+## tag-5.11(9266) (2026-12-07)
+
+*  pulled in changes for reading password from stdin [View](https://github.com/twocanoes/xcreds/commit/35f9f470fd41594cd5efdd6d334364debb63171e)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/376f6f1272fe85d3694f53ff623b8887f5370f2a)
+
+
 ## tag-5.11(9265) (2026-12-07)
 
 *  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/fc79d71f59ab827b62d77a2dab3158f7f43648d2)
