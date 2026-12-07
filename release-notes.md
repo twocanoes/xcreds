@@ -1,3 +1,21 @@
+## tag-5.11(9264) (2026-12-07)
+
+*  started keychain password update checking [View](https://github.com/twocanoes/xcreds/commit/a61e1a817924d3561f9dba46f9b2ee4909bbfebe)
+*  added ability to read admin password from stdin; bumped version to 6.0 [View](https://github.com/twocanoes/xcreds/commit/ae599a1679cc09fbcada2bac112e6bccf72afe1a)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/59c70612647bb80ffcf43fd4f2f3472ee7440e23)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/7a3539dbe9734ddb64ba848569e04a8e611ff8ad)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/8efb83724727761d805109c9a5b2b40bc5bc111a)
+*  added new key to make mdm enabled users: shouldMakeMDMUser [View](https://github.com/twocanoes/xcreds/commit/36182c2fdc81d7558662f4fe378908d2e4fe2862)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/46c167cdd75ca0459afc95f860cf63e78f01fd81)
+*  XCreds unresponsive after extended system sleep #407 [View](https://github.com/twocanoes/xcreds/commit/3cfe4d75fde0335ec71f3c89f0799334507a1f45)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/d219f8e3f9003e166fb2e6f4c30333ad46f41216)
+*  added in password updating with new pref KeychainItemsInternet [View](https://github.com/twocanoes/xcreds/commit/9a157321981da8e304ff1f389a06a64564a1fa64)
+*  added new sample config [View](https://github.com/twocanoes/xcreds/commit/d181590957ac3512977c4af019f94c1c7ddfc996)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/808002bc125dd6f79433abc295a3809b9616c057)
+*  bumped minimum to macOS 26 [View](https://github.com/twocanoes/xcreds/commit/b83f8aaec08cab2452f59ed9526a4f7b204612ff)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/a2a58a3cdb9e9bd8f6f5d3f67b91ea8afb9de209)
+
+
 ## tag-6.0(9275) (2026-12-02)
 
 *  added in password updating with new pref KeychainItemsInternet [View](https://github.com/twocanoes/xcreds/commit/9a157321981da8e304ff1f389a06a64564a1fa64)
