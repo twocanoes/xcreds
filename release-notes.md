@@ -1,3 +1,45 @@
+## tag-6.0(9275) (2026-12-02)
+
+*  added in password updating with new pref KeychainItemsInternet [View](https://github.com/twocanoes/xcreds/commit/9a157321981da8e304ff1f389a06a64564a1fa64)
+*  added new sample config [View](https://github.com/twocanoes/xcreds/commit/d181590957ac3512977c4af019f94c1c7ddfc996)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/808002bc125dd6f79433abc295a3809b9616c057)
+
+
+## tag-6.0(9274) (2026-12-02)
+
+*  XCreds unresponsive after extended system sleep #407 [View](https://github.com/twocanoes/xcreds/commit/3cfe4d75fde0335ec71f3c89f0799334507a1f45)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/d219f8e3f9003e166fb2e6f4c30333ad46f41216)
+
+
+## tag-6.0(9273) (2026-12-02)
+
+*  added new key to make mdm enabled users: shouldMakeMDMUser [View](https://github.com/twocanoes/xcreds/commit/36182c2fdc81d7558662f4fe378908d2e4fe2862)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/46c167cdd75ca0459afc95f860cf63e78f01fd81)
+
+
+## tag-6.0(9266) (2026-12-02)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/8efb83724727761d805109c9a5b2b40bc5bc111a)
+
+
+## tag-6.0(9265) (2026-12-02)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/7a3539dbe9734ddb64ba848569e04a8e611ff8ad)
+
+
+## tag-6.0(9264) (2026-12-01)
+
+*  started keychain password update checking [View](https://github.com/twocanoes/xcreds/commit/a61e1a817924d3561f9dba46f9b2ee4909bbfebe)
+*  added ability to read admin password from stdin; bumped version to 6.0 [View](https://github.com/twocanoes/xcreds/commit/ae599a1679cc09fbcada2bac112e6bccf72afe1a)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/59c70612647bb80ffcf43fd4f2f3472ee7440e23)
+
+
+## tag-5.10(9263) (2026-11-19)
+
+*  fixed refresh token check [View](https://github.com/twocanoes/xcreds/commit/5b2d67cdd3ccad2227e8e8c2cc0baa3a5fd78a41)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/a0c4c5791626813b091442009a9a25ed0d25b009)
+
+
 ## tag-5.10(9262) (2026-11-18)
 
 *  fixed issue with ROPG and accessToken [View](https://github.com/twocanoes/xcreds/commit/e29a1a324aec41ecc649b35e14ffb41dd77f8742)
