@@ -11,7 +11,7 @@ class XCredsLoginDone: XCredsBaseMechanism {
     @objc override func run() {
         TCSLogWithMark("XCredsLoginDone mech starting")
 
-//        if  getHint(type: .shouldCreateTempAccount) as? Bool == true {
+//        if  getHint(type: .shouldPrecreateUserAccount) as? Bool == true {
 //            TCSLogWithMark("shouldCreateTempAccount set to true so not showing login window and returning")
 //            super.denyLogin(message: nil)
 //            return

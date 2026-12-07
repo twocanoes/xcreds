@@ -428,6 +428,8 @@ class XCredsCreateUser: XCredsBaseMechanism {
         if let fullUserName = fullUserName {
             TCSLogWithMark("setting fullUserName")
             try? records.first?.setValue(fullUserName, forAttribute: "dsAttrTypeNative:_xcreds_oidc_full_username")
+            try? records.first?.setValue(fullUserName, forAttribute: "dsAttrTypeStandard:RealName")
+
         }
 
         //oidcLastLoginTimestamp

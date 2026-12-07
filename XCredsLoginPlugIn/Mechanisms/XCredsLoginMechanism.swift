@@ -209,12 +209,11 @@ import Network
         
      
         
-        let shouldCreateTempAccount = self.getHint(type: .shouldCreateTempAccount) as? Bool
+        let shouldPrecreateUserAccount = self.getHint(type: .shouldPrecreateUserAccount) as? Bool
         
-        if shouldCreateTempAccount==true {
+        if shouldPrecreateUserAccount==true {
             super.allowLogin()
             return
-
         }
 
         let shouldSetSecureToken = self.getHint(type: .shouldSetAdminSecureToken) as? Bool

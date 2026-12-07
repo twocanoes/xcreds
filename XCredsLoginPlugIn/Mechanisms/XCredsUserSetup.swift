@@ -26,29 +26,55 @@ class XCredsUserSetup: XCredsBaseMechanism{
         }
         TCSLogWithMark("checking to see if need precreate accounts")
 
-        if DefaultsOverride.standardOverride.bool(forKey: PrefKeys.precreateTempAccounts.rawValue)==true{
+        if DefaultsOverride.standardOverride.bool(forKey: PrefKeys.precreateUserAccounts.rawValue)==true{
             TCSLogWithMark("checking to see if need precreate accounts in DS")
             
-            let namePrefix = "tempuser"
-            for i in 0..<25{
-                let currName = "\(namePrefix)\(i)"
-                
-                
-                if let isLocal = try? isUserLocal(currName), isLocal==false{
-                    TCSLogWithMark("need to create")
-                    TCSLogWithMark("setting kAuthorizationEnvironment to create  temp user")
+            let namePrefix = DefaultsOverride.standard.string(forKey:PrefKeys.precreateUserPrefix.rawValue) ?? "xcuser"
+            
+            let availablePrecreated = PasswordUtils().availablePrecreatedAccounts(prefix: namePrefix)
+            if availablePrecreated.count == 0 {
+                var i = 1
+
+                while true{
+                    let currName = "\(namePrefix)\(i)"
                     
-                    self.setContextString(type: kAuthorizationEnvironmentUsername, value: currName)
-                    self.setContextString(type: kAuthorizationEnvironmentPassword, value: "abc123")
-                    self.setHint(type: .shouldCreateTempAccount,hint:true as NSSecureCoding)
-                    setHint(type: .user, hint:  currName as NSSecureCoding)
-                    setHint(type: .pass, hint: "abc123" as NSSecureCoding)
-                    let _ = allowLogin()
+                    do {
+                        TCSLogWithMark("looking for \(currName)")
+
+                        let odRecord = try PasswordUtils.getLocalRecord(currName)
+                        TCSLogWithMark("looking for _xcreds_oidc_iss")
+
+                        let _ = try odRecord.values(forAttribute: "dsAttrTypeNative:_xcreds_oidc_iss") as? [String]
+                        TCSLogWithMark("found")
+
+                        i = i + 1
+                    }
+                    catch{
                     
-                    return;
+                        TCSLogWithMark("need to create")
+                        TCSLogWithMark("setting kAuthorizationEnvironment to precreate user account")
+                        
+                        let pw = UUID().uuidString
+                        
+                        
+                        self.setContextString(type: kAuthorizationEnvironmentUsername, value: currName)
+                        self.setContextString(type: kAuthorizationEnvironmentPassword, value: pw)
+                        self.setHint(type: .shouldPrecreateUserAccount,hint:true as NSSecureCoding)
+                        setHint(type: .user, hint:  currName as NSSecureCoding)
+                        setHint(type: .pass, hint: pw as NSSecureCoding)
+                        TCSLogWithMark()
+                        setupLaunchdItems()
+                        TCSLogWithMark("set up local record to be created.")
+
+                        let _ = allowLogin()
+                        
+                        return;
+                    }
                 }
             }
         }
+        TCSLogWithMark()
+        removeLaunchdItems()
 
             
         let secureTokenUsers = try? SecureToken().secureTokenUsers()
@@ -149,6 +175,69 @@ class XCredsUserSetup: XCredsBaseMechanism{
 
         let _ = allowLogin()
 
+
+    }
+
+    func setupLaunchdItems(){
+        TCSLogWithMark()
+        let bundle = Bundle(path: "/Applications/XCreds.app")
+        let completeUserSetup = bundle?.path(forResource: "com.twocanoes.xcreds_complete_usersetup", ofType: "plist")
+        
+        let screenLock = bundle?.path(forResource: "com.twocanoes.xcreds_screenlock", ofType: "plist")
+        
+        TCSLogWithMark(completeUserSetup ?? "")
+        TCSLogWithMark(screenLock ?? "")
+        
+        if let completeUserSetup = completeUserSetup, let screenLock = screenLock,
+           FileManager.default.fileExists(atPath: completeUserSetup), FileManager.default.fileExists(atPath: screenLock){
+            TCSLogWithMark()
+            do {
+                TCSLogWithMark()
+
+                if FileManager.default.fileExists(atPath: "/Library/LaunchAgents/com.twocanoes.xcreds_screenlock.plist")==false {
+                    TCSLogWithMark()
+
+                    try FileManager.default.copyItem(atPath: screenLock, toPath: "/Library/LaunchAgents/com.twocanoes.xcreds_screenlock.plist")
+                }
+                TCSLogWithMark()
+
+                if FileManager.default.fileExists(atPath: "/Library/LaunchDaemons/com.twocanoes.xcreds_complete_usersetup.plist")==false {
+                    TCSLogWithMark()
+
+                    try FileManager.default.copyItem(atPath: completeUserSetup, toPath: "/Library/LaunchDaemons/com.twocanoes.xcreds_complete_usersetup.plist")
+                    
+                    cliTask("/bin/launchctl load /Library/LaunchDaemons/com.twocanoes.xcreds_complete_usersetup.plist") { s in
+                        
+                    }
+                }
+            }
+                
+            catch{
+                TCSLogWithMark("error copying files: \(error)")
+            }
+
+        }
+
+
+    }
+    func removeLaunchdItems(){
+        TCSLogWithMark()
+        do {
+            TCSLogWithMark()
+            
+            if FileManager.default.fileExists(atPath: "/Library/LaunchAgents/com.twocanoes.xcreds_screenlock.plist") {
+                try FileManager.default.removeItem(atPath: "/Library/LaunchAgents/com.twocanoes.xcreds_screenlock.plist")
+            }
+            
+            if FileManager.default.fileExists(atPath: "/Library/LaunchDaemons/com.twocanoes.xcreds_complete_usersetup.plist") {
+                
+                try FileManager.default.removeItem(atPath: "/Library/LaunchDaemons/com.twocanoes.xcreds_complete_usersetup.plist")
+            }
+        }
+        catch {
+            TCSLogWithMark("error removing files: \(error)")
+
+        }
 
     }
 

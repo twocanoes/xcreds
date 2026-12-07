@@ -135,8 +135,10 @@
 	<true/>
 	<key>shouldDisableMenuItemAutoLaunch</key>
 	<false/>
-	<key>precreateTempAccounts</key>
+	<key>precreateUserAccounts</key>
 	<false/>
+	<key>precreateUserPrefix</key>
+	<string>xcuser</string>
 	<key>shouldUseADNativePasswordChangeMenuItem</key>
 	<false/>
 	<key>shouldHideLoginWindowLogo</key>

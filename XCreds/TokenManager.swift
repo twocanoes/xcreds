@@ -403,11 +403,40 @@ class TokenManager:DSQueryable {
             return nil
         }
 
+        
+        
         TCSLogWithMark("getting users")
         let nonSystemUsers = try? getAllNonSystemUsers()
         let existingUser = try? getUserRecord(sub: subValue, iss: issuerValue)
         let shouldPromptForMigration = DefaultsOverride.standardOverride.bool(forKey: PrefKeys.shouldPromptForMigration.rawValue)
 
+        
+        var availablePrecreatedUser:ODRecord?
+        if DefaultsOverride.standard.bool(forKey: PrefKeys.precreateUserAccounts.rawValue)==true, var nonSystemUsers = nonSystemUsers, let prefix = DefaultsOverride.standard.string(forKey: PrefKeys.precreateUserPrefix.rawValue){
+            
+            TCSLogWithMark("checking for available precreate user.")
+
+            nonSystemUsers = nonSystemUsers.sorted { one, two in
+                one.recordName < two.recordName
+            }
+            for user in nonSystemUsers {
+//                issValue = try? record.values(forAttribute: "dsAttrTypeNative:_xcreds_oidc_iss") as? [String] else
+                if user.recordName.hasPrefix(prefix) {
+                    
+                    if let _ = try? user.values(forAttribute: "dsAttrTypeNative:_xcreds_oidc_iss") {
+                        TCSLogWithMark("existing user.")
+
+                    }
+                    else {
+                        TCSLogWithMark("found precreate user.")
+                        
+                        availablePrecreatedUser=user
+                        break
+                    }
+                }
+            }
+            
+        }
         if shouldPromptForMigration == false {
             TCSLogWithMark("not prompting for migration")
 
@@ -417,6 +446,13 @@ class TokenManager:DSQueryable {
 
             return .successful(odUsername,nil)
         }
+        else if let availablePrecreatedUser = availablePrecreatedUser, let odUsername = availablePrecreatedUser.recordName {
+            TCSLogWithMark("found precreated user.")
+
+            try? availablePrecreatedUser.changePassword("abc123", toPassword: newPassword)
+            return .successful(odUsername,"abc123")
+        }
+        
         else if let nonSystemUsers = nonSystemUsers, nonSystemUsers.count>0, shouldPromptForMigration == true {
 
             TCSLogWithMark("Preference set to prompt for migration and there are existing users, so prompting")

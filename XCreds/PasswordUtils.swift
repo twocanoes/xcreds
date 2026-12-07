@@ -459,4 +459,32 @@ class PasswordUtils: NSObject, DSQueryable {
             throw error
         }
     }
+    
+    public func availablePrecreatedAccounts(prefix:String) -> [ODRecord]{
+        var foundUsers:[ODRecord] = []
+        guard var nonSystemUsers = try? getAllNonSystemUsers() else {
+            return foundUsers
+        }
+                
+        nonSystemUsers = nonSystemUsers.sorted { one, two in
+            one.recordName < two.recordName
+        }
+        for user in nonSystemUsers {
+            if user.recordName.hasPrefix(prefix) {
+                
+                if let _ = try? user.values(forAttribute: "dsAttrTypeNative:_xcreds_oidc_iss") {
+                    TCSLogWithMark("existing user.")
+                    
+                }
+                else {
+                    TCSLogWithMark("found precreate user.")
+                    
+                    foundUsers.append(user)
+                }
+            }
+        }
+        return foundUsers
+    }
+    
 }
+

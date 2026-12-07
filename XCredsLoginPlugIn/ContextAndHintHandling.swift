@@ -76,7 +76,7 @@ enum HintType: String,CaseIterable {
     case oidcLastLoginTimestamp
     case isAccountCreationPending
     case shouldSetAdminSecureToken
-    case shouldCreateTempAccount
+    case shouldPrecreateUserAccount
     case filevaultUsername
     case filevaultPassword
     case secureTokenError
