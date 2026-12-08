@@ -92,6 +92,6 @@ cp -R "${temp_folder}/${PRODUCT_NAME}.xcarchive/dSYMs/" "${PROJECT_FOLDER}/produ
 cp -Rv "${SRC_PATH}/build_resources/" "${BUILD_FOLDER}"
 
 echo "output is in ${BUILD_FOLDER}"
-if [ -e /Users/tcadmin/Documents/Projects/build/build.sh ] ; then 
-	/Users/tcadmin/Documents/Projects/build/build.sh  "${BUILD_FOLDER}" "${temp_folder}" "${PRODUCT_NAME}" "${BUILD_FOLDER}/XCreds.app" "${SCRIPT_FOLDER}/build_post.sh"
+if [ -e ../build/build.sh ] ; then 
+	../../build/build.sh  "${BUILD_FOLDER}" "${temp_folder}" "${PRODUCT_NAME}" "${BUILD_FOLDER}/XCreds.app" "${SCRIPT_FOLDER}/build_post.sh"
 fi
