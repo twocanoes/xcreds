@@ -1,3 +1,8 @@
+## tag-5.11(9292) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/0ca6d3f1c69280032b44b963214ed023202a90c0)
+
+
 ## tag-5.11(9291) (2026-12-08)
 
 *  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/708c82cd1333a1ae8dc978fa4013875eee48baa1)
