@@ -1,3 +1,8 @@
+## tag-5.11(9296) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/6a4581f9f0af1a139168df313f34aca219dea616)
+
+
 ## tag-5.11(9295) (2026-12-08)
 
 *  allowed macos 15 [View](https://github.com/twocanoes/xcreds/commit/2bae0d0081c6a0625239305db9e3b26687c38802)
@@ -1093,29 +1098,11 @@
 
 ## tag-5.5(8831) (2025-08-28)
 
-*  added SLA to installer [View](https://github.com/twocanoes/xcreds/commit/890be5630564d53485db7b453c0c7c55519716ea)
-*  updated license [View](https://github.com/twocanoes/xcreds/commit/fb8480567655e1b1834d958d4c75e7d6a63c1434)
-*  updated carthfile to use binary [View](https://github.com/twocanoes/xcreds/commit/d09273dc0d72ed42b5d0b27c9f0736d946fe708f)
 *  updated manfest; added refresh after wake [View](https://github.com/twocanoes/xcreds/commit/6a95b84a0961f805471003c95a56d302eab6df8b)
 *  updated versioncheck to use framework [View](https://github.com/twocanoes/xcreds/commit/b2773d2b276e53a50ff70a104628ed4bae7d8263)
 *  changed manifest version [View](https://github.com/twocanoes/xcreds/commit/607aabcc0d53be3239d956c7665d659b209805d3)
 *  bumped [View](https://github.com/twocanoes/xcreds/commit/91c2decb24719eed16904d06ef650bc7aee5658e)
 *  changed build script to check git  earlier [View](https://github.com/twocanoes/xcreds/commit/cf7ef53ec75238ef82ba91d1884285ab63ba3b0c)
-
-
-## tag-5.5(8789) (2025-08-24)
-
-*  updated carthfile to use binary [View](https://github.com/twocanoes/xcreds/commit/d09273dc0d72ed42b5d0b27c9f0736d946fe708f)
-
-
-## tag-5.5(8788) (2025-08-24)
-
-*  updated license [View](https://github.com/twocanoes/xcreds/commit/fb8480567655e1b1834d958d4c75e7d6a63c1434)
-
-
-## tag-5.5(8787) (2025-08-24)
-
-*  added SLA to installer [View](https://github.com/twocanoes/xcreds/commit/890be5630564d53485db7b453c0c7c55519716ea)
 
 
 ## tag-5.5(8786) (2025-08-24)
