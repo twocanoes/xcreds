@@ -1,3 +1,9 @@
+## tag-5.11(9295) (2026-12-08)
+
+*  allowed macos 15 [View](https://github.com/twocanoes/xcreds/commit/2bae0d0081c6a0625239305db9e3b26687c38802)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/53a874d4c978e1ae80f23a87d67051e5c85632f6)
+
+
 ## tag-5.11(9294) (2026-12-08)
 
 *  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/77ea3f3b3f4e3591e89282bdd6f147ad08906ae0)
