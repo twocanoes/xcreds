@@ -7,10 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		41B9A09B30C89C0F000AC222 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 766CC42229D3A321009BC526 /* ProductLicense.framework */; };
-		41B9A09C30C89C0F000AC222 /* ProductLicense.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 766CC42229D3A321009BC526 /* ProductLicense.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		41B9A09D30C89C18000AC222 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 766CC42229D3A321009BC526 /* ProductLicense.framework */; };
-		41B9A09E30C89C18000AC222 /* ProductLicense.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 766CC42229D3A321009BC526 /* ProductLicense.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		54848E8F2B47336D000DF420 /* KerbUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 76C4BABA2B353B4B007B2C57 /* KerbUtil.m */; };
 		54848E902B47336D000DF420 /* KerbUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 76C4BABA2B353B4B007B2C57 /* KerbUtil.m */; };
 		760291E32C116E450075FBD8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760291E22C116E450075FBD8 /* AppDelegate.swift */; };
@@ -302,6 +298,12 @@
 		76DF1D5B2A2AD42C00770690 /* LocalCheckAndMigrate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760418DA2A13328C0051411B /* LocalCheckAndMigrate.swift */; };
 		76DF50B62A1C5EFF007BC708 /* DefaultsOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766FD60C2A1B06AC00C8F244 /* DefaultsOverride.swift */; };
 		76DF7FD52B50FA9A00B3B543 /* UpdatePasswordWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 76E466652B1A4C16006529B6 /* UpdatePasswordWindowController.xib */; };
+		76E3443A30C8BB1A00937FB7 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; };
+		76E3443B30C8BB1A00937FB7 /* ProductLicense.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		76E3443C30C8BB4200937FB7 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; };
+		76E3443D30C8BB4200937FB7 /* ProductLicense.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		76E3443F30C8BB5300937FB7 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; };
+		76E3444030C8BB5300937FB7 /* ProductLicense.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		76E466662B1A4C16006529B6 /* UpdatePasswordWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E466642B1A4C16006529B6 /* UpdatePasswordWindowController.swift */; };
 		76E466672B1A4C16006529B6 /* UpdatePasswordWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 76E466652B1A4C16006529B6 /* UpdatePasswordWindowController.xib */; };
 		76E74DCF2B3902F0004C6429 /* XCredsMechanismProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E74DCE2B3902F0004C6429 /* XCredsMechanismProtocol.swift */; };
@@ -391,6 +393,20 @@
 			remoteGlobalIDString = 76DC0A6428836EB1007C42B2;
 			remoteInfo = "XCreds Login Overlay";
 		};
+		76E3443630C8BAFD00937FB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AADB87F61FE9B8780055CE94;
+			remoteInfo = ProductLicense;
+		};
+		76E3443830C8BAFD00937FB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AADB87FF1FE9B8780055CE94;
+			remoteInfo = ProductLicenseTests;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -429,18 +445,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				41B9A09C30C89C0F000AC222 /* ProductLicense.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		766CC43129D3A3EC009BC526 /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				41B9A09E30C89C18000AC222 /* ProductLicense.framework in Embed Frameworks */,
+				76E3443B30C8BB1A00937FB7 /* ProductLicense.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -451,6 +456,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				76E3444030C8BB5300937FB7 /* ProductLicense.framework in Embed Frameworks */,
 				76EB23E32CC8A232003F82CB /* ProductLicense.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
@@ -496,6 +502,17 @@
 				76CA72BA2D0794D800C209A1 /* xcredstap.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		76E3443E30C8BB4200937FB7 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				76E3443D30C8BB4200937FB7 /* ProductLicense.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -683,6 +700,7 @@
 		76DC0A7D288376BC007C42B2 /* TCSXCredsLoginOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCSXCredsLoginOverlayWindow.swift; sourceTree = "<group>"; };
 		76DC0A7F2883785A007C42B2 /* XCreds-Login-Overlay-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "XCreds-Login-Overlay-Info.plist"; sourceTree = SOURCE_ROOT; };
 		76DD6D122859978F00A700ED /* OIDCLite */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = OIDCLite; path = ../OIDCLite; sourceTree = "<group>"; };
+		76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = ProductLicense.xcodeproj; path = productlicense/ProductLicense.xcodeproj; sourceTree = "<group>"; };
 		76E466642B1A4C16006529B6 /* UpdatePasswordWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePasswordWindowController.swift; sourceTree = "<group>"; };
 		76E466652B1A4C16006529B6 /* UpdatePasswordWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UpdatePasswordWindowController.xib; sourceTree = "<group>"; };
 		76E74DCE2B3902F0004C6429 /* XCredsMechanismProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XCredsMechanismProtocol.swift; sourceTree = "<group>"; };
@@ -754,7 +772,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				41B9A09D30C89C18000AC222 /* ProductLicense.framework in Frameworks */,
+				76E3443C30C8BB4200937FB7 /* ProductLicense.framework in Frameworks */,
 				76C4BAB62B353AF7007B2C57 /* Kerberos.framework in Frameworks */,
 				76C4BAB42B353ADD007B2C57 /* libresolv.tbd in Frameworks */,
 				766355CE2870E9D3002E3867 /* OIDCLite in Frameworks */,
@@ -780,6 +798,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				76E3443F30C8BB5300937FB7 /* ProductLicense.framework in Frameworks */,
 				76EB23E22CC8A232003F82CB /* ProductLicense.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -788,12 +807,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				41B9A09B30C89C0F000AC222 /* ProductLicense.framework in Frameworks */,
 				76477E042C626B5D00F01D56 /* OIDCLite in Frameworks */,
 				76C4BAB72B353AFD007B2C57 /* Kerberos.framework in Frameworks */,
 				762177E62B7144460051B756 /* OIDCLite in Frameworks */,
 				76C4BAB32B353AD7007B2C57 /* libresolv.tbd in Frameworks */,
 				763DDF1A2B4F1DD4000D48CC /* GSS.framework in Frameworks */,
+				76E3443A30C8BB1A00937FB7 /* ProductLicense.framework in Frameworks */,
 				767CB2D02B13B92B006CA2AC /* OpenDirectory.framework in Frameworks */,
 				76319369287D24F600D36BF7 /* ArgumentParser in Frameworks */,
 				76319366287D24E100D36BF7 /* ArgumentParser in Frameworks */,
@@ -1058,9 +1077,19 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		76E3442B30C8BAFC00937FB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				76E3443730C8BAFD00937FB7 /* ProductLicense.framework */,
+				76E3443930C8BAFD00937FB7 /* ProductLicenseTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		76EE069127FD1D00009E0F3A = {
 			isa = PBXGroup;
 			children = (
+				76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */,
 				76F0D8532EBBECFF001DAC01 /* TCSTKSmartCard.h */,
 				76F0D8542EBBECFF001DAC01 /* TCSTKSmartCard.m */,
 				76189C6F2E99FF8800BEF023 /* com.twocanoes.FileVaultLoginHelper.plist */,
@@ -1256,7 +1285,7 @@
 				766355B92870CA6A002E3867 /* Sources */,
 				766355BA2870CA6A002E3867 /* Frameworks */,
 				766355BB2870CA6A002E3867 /* Resources */,
-				766CC43129D3A3EC009BC526 /* Embed Frameworks */,
+				76E3443E30C8BB4200937FB7 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1411,6 +1440,12 @@
 			);
 			productRefGroup = 76EE069B27FD1D00009E0F3A /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 76E3442B30C8BAFC00937FB7 /* Products */;
+					ProjectRef = 76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				76EE069927FD1D00009E0F3A /* XCreds */,
@@ -1425,6 +1460,23 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		76E3443730C8BAFD00937FB7 /* ProductLicense.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = ProductLicense.framework;
+			remoteRef = 76E3443630C8BAFD00937FB7 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		76E3443930C8BAFD00937FB7 /* ProductLicenseTests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = ProductLicenseTests.xctest;
+			remoteRef = 76E3443830C8BAFD00937FB7 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		760291DE2C116E450075FBD8 /* Resources */ = {
