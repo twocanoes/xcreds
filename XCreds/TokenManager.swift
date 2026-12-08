@@ -446,11 +446,54 @@ class TokenManager:DSQueryable {
 
             return .successful(odUsername,nil)
         }
-        else if let availablePrecreatedUser = availablePrecreatedUser, let odUsername = availablePrecreatedUser.recordName {
-            TCSLogWithMark("found precreated user.")
+        else if let availablePrecreatedUser = availablePrecreatedUser, let odUsername = availablePrecreatedUser.recordName{
+            
+            TCSLogWithMark("getting password for precreate user")
+            var defaultKeychain: SecKeychain? = nil
+            SecKeychainCopyDefault(&defaultKeychain)
 
-            try? availablePrecreatedUser.changePassword("abc123", toPassword: newPassword)
-            return .successful(odUsername,"abc123")
+            
+            var systemKeychain: SecKeychain?
+            TCSLogWithMark("opening system keychain")
+
+            var status = SecKeychainOpen("/Library/Keychains/System.keychain", &systemKeychain)
+            
+            
+            if status != 0 {
+                TCSLogWithMark("open keychain error: \(status)")
+            }
+            TCSLogWithMark("setting default to system keychain")
+
+            status = SecKeychainSetDefault(systemKeychain)
+//            defer{
+//                let _ = SecKeychainSetDefault(defaultKeychain)
+//
+//            }
+                
+            TCSLogWithMark("doing the password change")
+
+            if let precreatedUserAccountPassword = KeychainUtil().findPassword(serviceName: "xcreds", accountName: "precreated_password", keychain: systemKeychain) {
+                
+                TCSLogWithMark("found precreated user.")
+                do {
+                    TCSLogWithMark("changing password.")
+
+                    try availablePrecreatedUser.changePassword(precreatedUserAccountPassword.password, toPassword: newPassword)
+                    TCSLogWithMark("password set.")
+
+                }
+                catch {
+                    TCSLogWithMark("error setting password for precreated user.")
+                    return .error("error setting password for precreated user")
+                    
+                }
+                return .successful(odUsername,precreatedUserAccountPassword.password)
+            }
+            else {
+                TCSLogWithMark("no precreated account password found, creating new account")
+                return .createNewAccount
+
+            }
         }
         
         else if let nonSystemUsers = nonSystemUsers, nonSystemUsers.count>0, shouldPromptForMigration == true {

@@ -52,10 +52,45 @@ class KeychainUtil {
     var myErr: OSStatus
 
 
+    public func systemKeychain()  throws -> SecKeychain? {
+        TCSLogWithMark()
+        var keychain:SecKeychain?
+        if SecKeychainCopyDomainDefault(SecPreferencesDomain.system, &keychain) != errSecSuccess {
+            throw NSError(domain: "keychain error", code: -1)
+        }
+        
+        if let keychain = keychain {
+            return keychain
+        }
+        return nil
+    }
+//    public func savePreCreatedUserPasswordToSystemKeychain(password:String) throws {
+//
+//        if let passwordItem = try precreatedUserPasswordFromSystemKeychain(){
+//            if deletePassword(keychainItem: passwordItem.keychainItem) != errSecSuccess {
+//                throw NSError(domain: "keychain error", code: -1)
+//            }
+//        }
+//        let secKeychainItem = setPassword(serviceName: serviceName, accountName: accountName, pass: pass, keychainPassword: keychainPassword,keychain: keychain)
+//        
+//    }
+//    public func precreatedUserPasswordFromSystemKeychain() throws -> PasswordItem? {
+//        guard let systemKeychain = try systemKeychain() else {
+//            throw NSError(domain: "keychain error", code: -1)
+//
+//        }
+//            
+//        if let passwordItem=findPassword(serviceName: "xcreds", accountName: "precreateduser", keychain:systemKeychain){
+//            return passwordItem
+//        }
+//        return nil
+//
+//    }
+
     // find if there is an existing account password and return it or throw
     @available(macOS, deprecated: 10.10)
     func findPassword(serviceName:String, accountName:String?,keychain:SecKeychain?=nil) -> PasswordItem? {
-
+        TCSLogWithMark("findPassword")
         var passLength: UInt32 = 0
         var passPtr: UnsafeMutableRawPointer? = nil
         var keychainItem: SecKeychainItem?
@@ -87,7 +122,7 @@ class KeychainUtil {
                 return nil
             }
         }
-        
+        TCSLogWithMark("SecKeychainFindGenericPassword")
         let myErr = SecKeychainFindGenericPassword(keychainToUse, UInt32(serviceName.count), serviceName, UInt32((accountName ?? "").count), accountName, &passLength, &passPtr, &keychainItem)
 
 
@@ -185,7 +220,7 @@ class KeychainUtil {
     // set the password
     @available(macOS, deprecated: 10.10)
 
-    func setPassword(serviceName:String, accountName: String, pass: String, keychainPassword:String, keychain:SecKeychain?=nil) -> SecKeychainItem? {
+    func setPassword(serviceName:String, accountName: String, pass: String, keychainPassword:String?, keychain:SecKeychain?=nil, setACL:Bool = true) -> SecKeychainItem? {
         
         
         let account = accountName
@@ -226,6 +261,26 @@ class KeychainUtil {
         }
 
 
+        if setACL==false {
+            
+            let attributes: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                        kSecAttrAccount as String: account,
+                                        kSecAttrService as String: serviceName,
+                                        kSecValueData as String: passwordData,
+                                         kSecUseKeychain as String:keychainToUse as Any,
+                                        kSecReturnRef as String: true
+            ]
+            
+            TCSLogWithMark("Calling SecItemAdd, returning new keychain item (generic password)")
+            let res = SecItemAdd(attributes as CFDictionary, &keychainItem)
+            if  res != OSStatus(errSecSuccess)  {
+                TCSLogWithMark("Error SecItemAdd: \(res) ")
+                return nil
+            }
+            let secKeychainItem = keychainItem as! SecKeychainItem
+
+            return secKeychainItem
+        }
         TCSLogWithMark("Creating ACL")
         //create the default ACLs as SecAccess so we can modify them
         SecAccessCreate(accountName as CFString, nil, &secAccess)
@@ -361,13 +416,15 @@ class KeychainUtil {
         //we really should be using SecKeychainItemSetAccess but it always errors if you change
         //the partition ID.
         
-        err = SecKeychainItemSetAccessWithPassword(secKeychainItem, accessControlList, UInt32(strlen(keychainPassword.cString(using: .utf8) ?? [])), keychainPassword.cString(using: .utf8) ?? [] )
-
-        if err == 0 {
-            TCSLogWithMark("SecKeychainItemSetAccessWithPassword success")
-        }
-        else {
-            TCSLogWithMark("error SecKeychainItemSetAccessWithPassword: \(err)")
+        if let keychainPassword = keychainPassword {
+            err = SecKeychainItemSetAccessWithPassword(secKeychainItem, accessControlList, UInt32(strlen(keychainPassword.cString(using: .utf8) ?? [])), keychainPassword.cString(using: .utf8) ?? [] )
+            
+            if err == 0 {
+                TCSLogWithMark("SecKeychainItemSetAccessWithPassword success")
+            }
+            else {
+                TCSLogWithMark("error SecKeychainItemSetAccessWithPassword: \(err)")
+            }
         }
 
         return secKeychainItem
@@ -376,14 +433,14 @@ class KeychainUtil {
     }
     @available(macOS, deprecated: 10.10)
 
-    func updatePassword(serviceName:String, accountName: String, pass: String, keychainPassword:String, keychain:SecKeychain?=nil) -> Bool {
+    func updatePassword(serviceName:String, accountName: String, pass: String, keychainPassword:String?, keychain:SecKeychain?=nil, setACL:Bool=true) -> Bool {
         let passwordItem = findPassword(serviceName: serviceName, accountName: accountName, keychain: keychain)
         if let passwordItem = passwordItem {
             let _ = deletePassword(keychainItem: passwordItem.keychainItem)
         }
         TCSLogWithMark("setting new password for \(accountName) \(serviceName)")
 
-        let secKeychainItem = setPassword(serviceName: serviceName, accountName: accountName, pass: pass, keychainPassword: keychainPassword,keychain: keychain)
+        let secKeychainItem = setPassword(serviceName: serviceName, accountName: accountName, pass: pass, keychainPassword: keychainPassword,keychain: keychain, setACL: setACL)
         if secKeychainItem == nil {
             TCSLogErrorWithMark("setting new password FAILURE: accountname:\(accountName)")
             return false

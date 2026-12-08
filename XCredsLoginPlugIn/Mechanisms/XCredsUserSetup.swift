@@ -50,25 +50,61 @@ class XCredsUserSetup: XCredsBaseMechanism{
                         i = i + 1
                     }
                     catch{
-                    
-                        TCSLogWithMark("need to create")
-                        TCSLogWithMark("setting kAuthorizationEnvironment to precreate user account")
-                        
-                        let pw = UUID().uuidString
-                        
-                        
-                        self.setContextString(type: kAuthorizationEnvironmentUsername, value: currName)
-                        self.setContextString(type: kAuthorizationEnvironmentPassword, value: pw)
-                        self.setHint(type: .shouldPrecreateUserAccount,hint:true as NSSecureCoding)
-                        setHint(type: .user, hint:  currName as NSSecureCoding)
-                        setHint(type: .pass, hint: pw as NSSecureCoding)
-                        TCSLogWithMark()
-                        setupLaunchdItems()
-                        TCSLogWithMark("set up local record to be created.")
+                        var defaultKeychain: SecKeychain? = nil
+                        SecKeychainCopyDefault(&defaultKeychain)
 
-                        let _ = allowLogin()
                         
-                        return;
+                        TCSLogWithMark("need to create")
+                        
+                        var password:String = ""
+                        
+                        var systemKeychain: SecKeychain?
+                        var status = SecKeychainOpen("/Library/Keychains/System.keychain", &systemKeychain)
+                        
+                        
+                        if status != 0 {
+                            TCSLogWithMark("open keychain error: \(status)")
+                        }
+                        status = SecKeychainSetDefault(systemKeychain)
+                        NSLog(SecCopyErrorMessageString(status, nil) as String? ?? "")
+
+                        // Ensure default keychain gets reset at end of scope
+
+
+                        if let systemKeychain = systemKeychain{
+                            
+                            if let precreatedUserAccountPassword = KeychainUtil().findPassword(serviceName: "xcreds", accountName: "precreated_password", keychain: systemKeychain){
+                                TCSLogWithMark("Found precreated_password")
+                                password  = precreatedUserAccountPassword.password
+                            }
+                            else {
+                                TCSLogWithMark("Creating precreated_password")
+                                password = UUID().uuidString
+                                if KeychainUtil().updatePassword(serviceName: "xcreds", accountName: "precreated_password", pass: password, keychainPassword: nil, setACL: false)==false {
+                                    
+                                    TCSLogErrorWithMark("error setting precreated_password")
+                                    
+                                }
+                            }
+                            TCSLogWithMark("setting kAuthorizationEnvironment to precreate user account")
+
+                            self.setContextString(type: kAuthorizationEnvironmentUsername, value: currName)
+                            self.setContextString(type: kAuthorizationEnvironmentPassword, value: password)
+                            self.setHint(type: .shouldPrecreateUserAccount,hint:true as NSSecureCoding)
+                            setHint(type: .user, hint:  currName as NSSecureCoding)
+                            setHint(type: .pass, hint: password as NSSecureCoding)
+                            TCSLogWithMark()
+                            setupLaunchdItems()
+                            TCSLogWithMark("set up local record to be created.")
+                            SecKeychainSetDefault(defaultKeychain)
+
+                            let _ = allowLogin()
+                            
+                            return;
+                        }
+                        else {
+                            TCSLogErrorWithMark("No access to system keychain")
+                        }
                     }
                 }
             }
