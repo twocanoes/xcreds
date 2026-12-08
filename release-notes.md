@@ -1,3 +1,14 @@
+## tag-5.11(9298) (2026-12-08)
+
+*  added productlicense submodule [View](https://github.com/twocanoes/xcreds/commit/f51805d0f9043eb1555c95b9d936a22517873083)
+*  removed carthage [View](https://github.com/twocanoes/xcreds/commit/26dac2e8a3995208c9df9474398cc8545add4b7e)
+*  project cleanup [View](https://github.com/twocanoes/xcreds/commit/05af6c7fdcf1ca14e4888b8ff5dce34ab3d93b2c)
+*  updated gitignore [View](https://github.com/twocanoes/xcreds/commit/f19342c21d6779a22fbde23c373c7066beb853f0)
+*  updated build script [View](https://github.com/twocanoes/xcreds/commit/b4398a7c9658f688a6ef84ecca8e33aaa72dc13e)
+*  removed carthage ref [View](https://github.com/twocanoes/xcreds/commit/3d2f999ef3c64f3913564882ec52d1ecfb65a230)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/da570d0f42c4fe71e336ef70e97db106756f3e18)
+
+
 ## tag-5.11(9297) (2026-12-08)
 
 *  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/98ec3ccb087ad762d3e8f43695ac48b61c8003a3)
