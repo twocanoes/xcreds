@@ -1,3 +1,9 @@
+## tag-5.11(9299) (2026-12-08)
+
+*  updated build script [View](https://github.com/twocanoes/xcreds/commit/a36806e2efda3dd9a34aac5f13e071db78d0e03c)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/236eafbe161ba567bfc3b57a24f61a49dd8930d4)
+
+
 ## tag-5.11(9298) (2026-12-08)
 
 *  added productlicense submodule [View](https://github.com/twocanoes/xcreds/commit/f51805d0f9043eb1555c95b9d936a22517873083)

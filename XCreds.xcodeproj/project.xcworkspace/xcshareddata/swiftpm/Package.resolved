@@ -1,16 +1,24 @@
 {
-  "object": {
-    "pins": [
-      {
-        "package": "swift-argument-parser",
-        "repositoryURL": "https://github.com/apple/swift-argument-parser.git",
-        "state": {
-          "branch": null,
-          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
-          "version": "1.8.2"
-        }
+  "originHash" : "d0dea2927abdd153bc3da8427bfbcf3642ad3382c62341155c3bf148d3154315",
+  "pins" : [
+    {
+      "identity" : "oidclite",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/twocanoes/OIDCLite.git",
+      "state" : {
+        "branch" : "develop",
+        "revision" : "1205912d592e8b34c6e3e2a21e2d38c964732e61"
       }
-    ]
-  },
-  "version": 1
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
+      }
+    }
+  ],
+  "version" : 3
 }
