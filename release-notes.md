@@ -1,3 +1,117 @@
+<<<<<<< HEAD
+=======
+## tag-5.11(9299) (2026-12-08)
+
+*  updated build script [View](https://github.com/twocanoes/xcreds/commit/a36806e2efda3dd9a34aac5f13e071db78d0e03c)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/236eafbe161ba567bfc3b57a24f61a49dd8930d4)
+
+
+## tag-5.11(9298) (2026-12-08)
+
+*  added productlicense submodule [View](https://github.com/twocanoes/xcreds/commit/f51805d0f9043eb1555c95b9d936a22517873083)
+*  removed carthage [View](https://github.com/twocanoes/xcreds/commit/26dac2e8a3995208c9df9474398cc8545add4b7e)
+*  project cleanup [View](https://github.com/twocanoes/xcreds/commit/05af6c7fdcf1ca14e4888b8ff5dce34ab3d93b2c)
+*  updated gitignore [View](https://github.com/twocanoes/xcreds/commit/f19342c21d6779a22fbde23c373c7066beb853f0)
+*  updated build script [View](https://github.com/twocanoes/xcreds/commit/b4398a7c9658f688a6ef84ecca8e33aaa72dc13e)
+*  removed carthage ref [View](https://github.com/twocanoes/xcreds/commit/3d2f999ef3c64f3913564882ec52d1ecfb65a230)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/da570d0f42c4fe71e336ef70e97db106756f3e18)
+
+
+## tag-5.11(9297) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/98ec3ccb087ad762d3e8f43695ac48b61c8003a3)
+
+
+## tag-5.11(9296) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/6a4581f9f0af1a139168df313f34aca219dea616)
+
+
+## tag-5.11(9295) (2026-12-08)
+
+*  allowed macos 15 [View](https://github.com/twocanoes/xcreds/commit/2bae0d0081c6a0625239305db9e3b26687c38802)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/53a874d4c978e1ae80f23a87d67051e5c85632f6)
+
+
+## tag-5.11(9294) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/77ea3f3b3f4e3591e89282bdd6f147ad08906ae0)
+
+
+## tag-5.11(9293) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/8ac0f43d1d393b11657c69cc50ab113df4ab92df)
+
+
+## tag-5.11(9292) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/0ca6d3f1c69280032b44b963214ed023202a90c0)
+
+
+## tag-5.11(9291) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/708c82cd1333a1ae8dc978fa4013875eee48baa1)
+
+
+## tag-5.11(9290) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/2c2fd59d76ea61cb4899708273c1cb35ff991625)
+
+
+## tag-5.11(9289) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/242b53908e2c5eb28802ae35c6518198e4c674b2)
+
+
+## tag-5.11(9288) (2026-12-08)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/915b195367f1f8cbda0c60a4bf59731f66adb48d)
+
+
+## tag-5.11(9287) (2026-12-07)
+
+*  bumped build number [View](https://github.com/twocanoes/xcreds/commit/72b9adc5a19fae0b141b5956b7e4861693f759f0)
+*  bumped build number [View](https://github.com/twocanoes/xcreds/commit/ecd8e6ffc4859af5f000ac95376ed78bc96cd6c3)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/cc1b298be77af89cc2487738596e06f147815d3f)
+
+
+## tag-5.11(9266) (2026-12-07)
+
+*  pulled in changes for reading password from stdin [View](https://github.com/twocanoes/xcreds/commit/35f9f470fd41594cd5efdd6d334364debb63171e)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/376f6f1272fe85d3694f53ff623b8887f5370f2a)
+
+
+## tag-5.11(9265) (2026-12-07)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/fc79d71f59ab827b62d77a2dab3158f7f43648d2)
+
+
+## tag-5.11(9264) (2026-12-07)
+
+*  started keychain password update checking [View](https://github.com/twocanoes/xcreds/commit/a61e1a817924d3561f9dba46f9b2ee4909bbfebe)
+*  added ability to read admin password from stdin; bumped version to 6.0 [View](https://github.com/twocanoes/xcreds/commit/ae599a1679cc09fbcada2bac112e6bccf72afe1a)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/59c70612647bb80ffcf43fd4f2f3472ee7440e23)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/7a3539dbe9734ddb64ba848569e04a8e611ff8ad)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/8efb83724727761d805109c9a5b2b40bc5bc111a)
+*  added new key to make mdm enabled users: shouldMakeMDMUser [View](https://github.com/twocanoes/xcreds/commit/36182c2fdc81d7558662f4fe378908d2e4fe2862)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/46c167cdd75ca0459afc95f860cf63e78f01fd81)
+*  XCreds unresponsive after extended system sleep #407 [View](https://github.com/twocanoes/xcreds/commit/3cfe4d75fde0335ec71f3c89f0799334507a1f45)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/d219f8e3f9003e166fb2e6f4c30333ad46f41216)
+*  added in password updating with new pref KeychainItemsInternet [View](https://github.com/twocanoes/xcreds/commit/9a157321981da8e304ff1f389a06a64564a1fa64)
+*  added new sample config [View](https://github.com/twocanoes/xcreds/commit/d181590957ac3512977c4af019f94c1c7ddfc996)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/808002bc125dd6f79433abc295a3809b9616c057)
+*  bumped minimum to macOS 26 [View](https://github.com/twocanoes/xcreds/commit/b83f8aaec08cab2452f59ed9526a4f7b204612ff)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/a2a58a3cdb9e9bd8f6f5d3f67b91ea8afb9de209)
+
+
+## tag-6.0(9275) (2026-12-02)
+
+*  added in password updating with new pref KeychainItemsInternet [View](https://github.com/twocanoes/xcreds/commit/9a157321981da8e304ff1f389a06a64564a1fa64)
+*  added new sample config [View](https://github.com/twocanoes/xcreds/commit/d181590957ac3512977c4af019f94c1c7ddfc996)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/808002bc125dd6f79433abc295a3809b9616c057)
+
+
+>>>>>>> 5.11-hotfix
 ## tag-6.0(9274) (2026-12-02)
 
 *  XCreds unresponsive after extended system sleep #407 [View](https://github.com/twocanoes/xcreds/commit/3cfe4d75fde0335ec71f3c89f0799334507a1f45)
@@ -1009,11 +1123,29 @@
 
 ## tag-5.5(8831) (2025-08-28)
 
+*  added SLA to installer [View](https://github.com/twocanoes/xcreds/commit/890be5630564d53485db7b453c0c7c55519716ea)
+*  updated license [View](https://github.com/twocanoes/xcreds/commit/fb8480567655e1b1834d958d4c75e7d6a63c1434)
+*  updated carthfile to use binary [View](https://github.com/twocanoes/xcreds/commit/d09273dc0d72ed42b5d0b27c9f0736d946fe708f)
 *  updated manfest; added refresh after wake [View](https://github.com/twocanoes/xcreds/commit/6a95b84a0961f805471003c95a56d302eab6df8b)
 *  updated versioncheck to use framework [View](https://github.com/twocanoes/xcreds/commit/b2773d2b276e53a50ff70a104628ed4bae7d8263)
 *  changed manifest version [View](https://github.com/twocanoes/xcreds/commit/607aabcc0d53be3239d956c7665d659b209805d3)
 *  bumped [View](https://github.com/twocanoes/xcreds/commit/91c2decb24719eed16904d06ef650bc7aee5658e)
 *  changed build script to check git  earlier [View](https://github.com/twocanoes/xcreds/commit/cf7ef53ec75238ef82ba91d1884285ab63ba3b0c)
+
+
+## tag-5.5(8789) (2025-08-24)
+
+*  updated carthfile to use binary [View](https://github.com/twocanoes/xcreds/commit/d09273dc0d72ed42b5d0b27c9f0736d946fe708f)
+
+
+## tag-5.5(8788) (2025-08-24)
+
+*  updated license [View](https://github.com/twocanoes/xcreds/commit/fb8480567655e1b1834d958d4c75e7d6a63c1434)
+
+
+## tag-5.5(8787) (2025-08-24)
+
+*  added SLA to installer [View](https://github.com/twocanoes/xcreds/commit/890be5630564d53485db7b453c0c7c55519716ea)
 
 
 ## tag-5.5(8786) (2025-08-24)

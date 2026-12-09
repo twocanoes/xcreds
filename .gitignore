@@ -3,6 +3,7 @@
 # Learn more about .gitignore:
 #     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
 
+XCreds.xcodeproj/xcuserdata
 *UserInterfaceState.xcuserstate
 Carthage/
 auth.db

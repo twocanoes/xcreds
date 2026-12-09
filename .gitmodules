@@ -1,3 +1,6 @@
 [submodule "tcsopensourcetools"]
 	path = tcsopensourcetools
 	url = git@gitlab.com:twocanoes/tcsopensourcetools.git
+[submodule "productlicense"]
+	path = productlicense
+	url = git@gitlab.com:twocanoes/productlicense.git
