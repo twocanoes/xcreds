@@ -130,13 +130,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     func applicationDidFinishLaunching(_ aNotification: Notification) {
-            
+        TCSLogWithMark()
         let currentSystemVersionString = ProcessInfo.processInfo.operatingSystemVersionString
 
         if let lastSeenOSVersion = UserDefaults.standard.string(forKey: PrefKeys.osVersion.rawValue), currentSystemVersionString != lastSeenOSVersion {
             isUpgrading=true
         }
-        
+        TCSLogWithMark()
         
         UserDefaults.standard.set(currentSystemVersionString, forKey: PrefKeys.osVersion.rawValue)
         if let ud = UserDefaults(suiteName: "com.twocanoes.xcreds"),  ud.bool(forKey: PrefKeys.shouldSkipFileVaultLoginAdmin.rawValue) == true, ud.bool(forKey: PrefKeys.shouldShowCloudLoginByDefault.rawValue) == false {
@@ -160,10 +160,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.addSuite(named: "com.twocanoes.xcreds")
 
         do {
-
+            TCSLogWithMark()
             if StateFileHelper().fileExists(.returnType) == true {
+                TCSLogWithMark()
                 returnFileExistedOnStart = true
+                TCSLogWithMark()
                 try StateFileHelper().removeFile(.returnType)
+                TCSLogWithMark()
             }
 
         }
@@ -172,6 +175,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
             TCSLogWithMark("Error removing return file: \(error)")
         }
+        TCSLogWithMark()
         self.checkStatus()
         DispatchQueue.main.async {
 
@@ -184,13 +188,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     }
     func checkStatus()  {
+        TCSLogWithMark()
         if  AuthRightsHelper.verifyRights(isUpgrading: isUpgrading) == false {
             TCSLogWithMark("rights are not correct. Fixing setting to xcloud. if mac login window is forced, will bounce back there after the cloud window shows.")
             let _ = AuthRightsHelper.resetRights()
 
             if isUpgrading==true {
+                TCSLogWithMark()
                 repopulateRights()
             }
+            TCSLogWithMark()
             StateFileHelper().killOrReboot()
             return
         }

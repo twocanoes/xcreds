@@ -46,15 +46,17 @@ class AuthRightsHelper: NSObject {
 
     }
     static func verifyRights(isUpgrading:Bool=false) -> Bool {
+        TCSLogWithMark()
         var foundRights=0
 
         for right in rightsArray {
-
+            TCSLogWithMark()
             if AuthorizationDBManager.shared.rightExists(right: right.values.first!)==true {
                 foundRights = foundRights + 1
             }
 
         }
+        TCSLogWithMark()
         if foundRights == 0 && AuthorizationDBManager.shared.rightExists(right: "loginwindow:login")==true {
             if isUpgrading==true {
                 TCSLogWithMark("we are upgrading so resetting")
@@ -64,6 +66,7 @@ class AuthRightsHelper: NSObject {
             return true
         }
         else if foundRights == rightsArray.count && AuthorizationDBManager.shared.rightExists(right: "loginwindow:login")==false{
+            TCSLogWithMark()
 //                TCSLogWithMark("all xcreds found and no loginwindow:login")
 
             return true
@@ -77,7 +80,7 @@ class AuthRightsHelper: NSObject {
         TCSLogWithMark("Adding rights back in")
         if AuthorizationDBManager.shared.replace(right: "loginwindow:login", withNewRight: "XCredsLoginPlugin:LoginWindow")==false {
             TCSLogWithMark("error adding loginwindow:login after XCredsLoginPlugin:LoginWindow. bailing since this shouldn't happen")
-
+            TCSLogWithMark()
             return false
         }
 
@@ -102,6 +105,7 @@ class AuthRightsHelper: NSObject {
 
             }
         }
+        TCSLogWithMark()
         return true
 
     }

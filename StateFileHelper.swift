@@ -90,7 +90,7 @@ class StateFileHelper {
     }
 
     func killOrReboot(){
-
+        TCSLogWithMark()
         if UserDefaults.standard.bool(forKey:PrefKeys.shouldUseKillWhenLoginWindowSwitching.rawValue)==true{
             TCSLogWithMark("killing loginwindow")
 
@@ -106,6 +106,8 @@ class StateFileHelper {
         }
         else {
             TCSLogWithMark("Reboot")
+            sleep(5)
+            
             let _ = cliTask("/sbin/reboot")
 
         }
