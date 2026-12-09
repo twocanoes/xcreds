@@ -527,6 +527,8 @@ class MainController: NSObject, UpdateCredentialsFeedbackProtocol {
                         if let cloudPassword = credentials.password {
                             try? PasswordUtils.changeLocalUserAndKeychainPassword(localPassword, newPassword: cloudPassword)
                             self.updateFileVaultSkip()
+                            NotificationCenter.default.post(name: NSNotification.Name("KerberosPasswordChanged"), object: ["updatedPassword":cloudPassword])
+
 
                         }
                     }

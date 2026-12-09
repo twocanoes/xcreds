@@ -52,7 +52,7 @@ extension xcreds {
                         }
                     }
 
-                    let licenseState = LicenseChecker.currentLicenseState(bundleID: "com.twocanes.xcreds")
+                    let licenseState = LicenseChecker.currentLicenseState(bundleID: "com.twocanoes.xcreds")
 
                     switch licenseState {
 

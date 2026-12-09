@@ -221,7 +221,7 @@ class ControlsViewController: NSViewController, NSPopoverDelegate {
         NSEvent.addLocalMonitorForEvents(matching: .flagsChanged, handler: commandKey(evt:))
 
 
-        let licenseState = LicenseChecker.currentLicenseState(bundleID: "com.twocanes.xcreds")
+        let licenseState = LicenseChecker.currentLicenseState(bundleID: "com.twocanoes.xcreds")
         self.trialVersionStatusTextField?.isHidden = false
 
         switch licenseState {

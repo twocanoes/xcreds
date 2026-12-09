@@ -1358,7 +1358,10 @@ extension SignInViewController: NoMADUserSessionDelegate {
             if hadPasswordFailure==true {
                 TCSLogWithMark("had password failure, updating keychain with new password")
                 hadPasswordFailure = false
+                
                 try? updateCurrentUserKeychain(updatedPassword: passString)
+                NotificationCenter.default.post(name: NSNotification.Name("KerberosPasswordChanged"), object: ["updatedPassword":newPassword])
+
             }
 
             self.view.window?.close()
