@@ -1,3 +1,9 @@
+## tag-6.0(9359) (2026-12-13)
+
+*  added pre-created users [View](https://github.com/twocanoes/xcreds/commit/8d3c76b5f253215d7563fa5d502360d46e43c0c6)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/6634686022d6ef609bb729096c53f945d13c2def)
+
+
 ## tag-6.0(9304) (2026-12-09)
 
 *  bumped version to 6.0 [View](https://github.com/twocanoes/xcreds/commit/d8debf9837092a9088e2c0eb13c01a4e42eaa278)
