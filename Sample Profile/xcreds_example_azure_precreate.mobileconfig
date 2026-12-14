@@ -23,10 +23,26 @@
 			<string>5487c4cd-949a-402d-9eee-ae8fb696b415</string>
 			<key>discoveryURL</key>
 			<string>https://login.microsoftonline.com/common/.well-known/openid-configuration</string>
+			<key>precreateDays</key>
+			<array>
+				<true/>
+				<true/>
+				<false/>
+				<false/>
+				<true/>
+				<true/>
+				<true/>
+			</array>
+			<key>precreateLimitFrom</key>
+			<integer>19</integer>
+			<key>precreateLimitTo</key>
+			<integer>6</integer>
+			<key>precreateUserCount</key>
+			<integer>5</integer>
+			<key>precreateUsersEnabled</key>
+			<true/>
 			<key>redirectURI</key>
 			<string>https://127.0.0.1/xcreds</string>
-			<key>precreateUserAccounts</key>
-			<true/>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>

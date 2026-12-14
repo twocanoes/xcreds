@@ -13,7 +13,6 @@ enum PrefKeys: String {
     shouldLoginWindowSecondaryMonitorsBackgroundImageFillScreen,resetPasswordDialogTitle, systemInfoButtonTitle, shouldShowShutdownButton, shouldShowRestartButton, shouldShowSystemInfoButton, shouldShowMenuBarSignInWithoutLoginWindowSignin, refreshBannerText,adUserAttributesToAddToLocalUserAccount, mapUID = "map_uid", allowLoginIfMemberOfGroup, keyCodeForLoginWindowChange, mapPasswordExpiry = "map_password_expiry", menuItemIconData, menuItemIconCheckedData, mapFullUserName = "map_fullusername", ccidSlotName, shouldSuppressLocalPasswordPrompt,shouldUseKillWhenLoginWindowSwitching, upnSuffixToDomainMappings,shouldAllowLoginCardSetup,accountLockedPasswordDialogTitle,accountLockedPasswordDialogText, OIDCLastLoginTimestamp, lastOIDCLoginFailTimestamp,loginWindowLogoPath, shouldHideLoginWindowLogo, shouldRemoveMenuItemAutoLaunch,primaryGroupID, skipUserSetupBuddy, shouldSkipFileVaultLogin, shouldSkipFileVaultLoginAdmin, shouldUseBasicAuth, shouldSkipSettingSecureTokenForAdmin,osVersion,
     shouldHideSecureTokenStatus, shouldAllowEmptyLocalPassword, altUserEndpointURL,displayName, shouldMakeMDMUser
     case precreateUserPrefix
-    case precreateUsersActivated
     case precreateUsersEnabled
     case precreateUserCount
     case precreateLimitFrom

@@ -139,18 +139,16 @@
 	<string>xcuser</string>
 	<key>shouldUseADNativePasswordChangeMenuItem</key>
 	<false/>
-	<key>precreateUsersActivated</key>
-	<false/>
-	<key>precreateUsersEnabled</key>
-	<false/>
-	<key>precreateUserCount</key>
-	<integer>5</integer>
 	<key>shouldHideLoginWindowLogo</key>
 	<false/>
 	<key>primaryGroupID</key>
 	<string>20</string>
+	<key>precreateUsersEnabled</key>
+	<false/>
+	<key>precreateUserCount</key>
+	<integer>5</integer>
 	<key>precreateLimitFrom</key>
-	<integer>19</integer>
+	<integer>0</integer>
 	<key>precreateLimitTo</key>
 	<integer>23</integer>
 	<key>precreateLimitDays</key>
