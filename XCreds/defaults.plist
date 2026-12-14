@@ -142,7 +142,7 @@
 	<key>precreateUsersActivated</key>
 	<false/>
 	<key>precreateUsersEnabled</key>
-	<true/>
+	<false/>
 	<key>precreateUserCount</key>
 	<integer>5</integer>
 	<key>shouldHideLoginWindowLogo</key>
