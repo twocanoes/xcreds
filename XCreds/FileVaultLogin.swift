@@ -14,7 +14,7 @@ class FileVaultLoginHelper {
 
     @available(macOS, deprecated: 10.10)
     func skipFileVaultAuthAtNextReboot(completion:@escaping(_ result:Bool, _ error:String?)->Void)   {
-        let helperToolManager = HelperToolManager()
+        let helperToolManager = HelperToolManager(helperToolIdentifier: "com.twocanoes.FileVaultLoginHelper")
 
         switch  helperToolManager.manageHelperTool(action: .install) {
             
@@ -72,7 +72,7 @@ class FileVaultLoginHelper {
 
     }
     func skipFileVaultAuthAtNextRebootWithAdmin( completion:@escaping(_ result:Bool, _ error:String?)->Void)   {
-        let helperToolManager = HelperToolManager()
+        let helperToolManager = HelperToolManager(helperToolIdentifier: "com.twocanoes.FileVaultLoginHelper")
 
         switch  helperToolManager.manageHelperTool(action: .install) {
             

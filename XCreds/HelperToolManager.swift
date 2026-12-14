@@ -22,17 +22,16 @@ enum HelperToolAction {
 
 class HelperToolManager: ObservableObject {
     private var helperConnection: NSXPCConnection?
-    let helperToolIdentifier = "com.twocanoes.FileVaultLoginHelper"
-     var isHelperToolInstalled: Bool = false
+    let helperToolIdentifier:String
+    var isHelperToolInstalled: Bool = false
     @Published var message: String = "Checking..."
     var status: String {
         return isHelperToolInstalled ? "Registered" : "Not Registered"
     }
 
-//    init() {
-//            manageHelperTool()
-//        
-//    }
+    init(helperToolIdentifier: String) {
+        self.helperToolIdentifier = helperToolIdentifier
+    }
 
     // Function to manage the helper tool installation/uninstallation
     func manageHelperTool(action: HelperToolAction = .none) -> SMAppService.Status {
