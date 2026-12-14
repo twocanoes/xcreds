@@ -473,12 +473,9 @@ class PasswordUtils: NSObject, DSQueryable {
             if user.recordName.hasPrefix(prefix) {
                 
                 if let _ = try? user.values(forAttribute: "dsAttrTypeNative:_xcreds_oidc_iss") {
-                    TCSLogWithMark("existing user.")
                     
                 }
-                else {
-                    TCSLogWithMark("found precreate user.")
-                    
+                else {                   
                     foundUsers.append(user)
                 }
             }

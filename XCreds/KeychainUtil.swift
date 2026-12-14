@@ -214,6 +214,31 @@ class KeychainUtil {
             }
 
         }
+        
+        if FileManager.default.fileExists(atPath: "/System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/XPCServices/SecurityAgentHelper-x86_64.xpc", isDirectory: nil) {
+            let res = SecTrustedApplicationCreateFromPath("/System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/XPCServices/SecurityAgentHelper-x86_64.xpc", &trust)
+            if res == 0 {
+                secApps.append(trust!)
+            }
+            else {
+                TCSLogWithMark("error appending trust for SecurityAgentHelper")
+                
+            }
+
+        }
+        if FileManager.default.fileExists(atPath: "/System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/XPCServices/SecurityAgentHelper-arm64.xpc", isDirectory: nil) {
+            let res = SecTrustedApplicationCreateFromPath("/System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/XPCServices/SecurityAgentHelper-arm64.xpc", &trust)
+            if res == 0 {
+                secApps.append(trust!)
+            }
+            else {
+                TCSLogWithMark("error appending trust for SecurityAgentHelper")
+                
+            }
+        }
+
+        
+        
         return secApps
     }
 

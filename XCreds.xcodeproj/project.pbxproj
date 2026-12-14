@@ -217,6 +217,11 @@
 		76833EF22D95D4B500375CA4 /* icon_64x64.png in Resources */ = {isa = PBXBuildFile; fileRef = 76833EF12D95D4B500375CA4 /* icon_64x64.png */; };
 		76873E2F2A107736001418A9 /* DefaultsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76873E2E2A107736001418A9 /* DefaultsHelper.swift */; };
 		76873E302A107736001418A9 /* DefaultsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76873E2E2A107736001418A9 /* DefaultsHelper.swift */; };
+		76930DF130CB498E008D280C /* xcreds_usersetup_complete.sh in Resources */ = {isa = PBXBuildFile; fileRef = 76930DEF30CB498E008D280C /* xcreds_usersetup_complete.sh */; };
+		76930DF230CB498E008D280C /* com.twocanoes.xcreds_complete_usersetup.plist in Resources */ = {isa = PBXBuildFile; fileRef = 76930DEB30CB498E008D280C /* com.twocanoes.xcreds_complete_usersetup.plist */; };
+		76930DF430CB498E008D280C /* xcreds_lockscreen.sh in Resources */ = {isa = PBXBuildFile; fileRef = 76930DEE30CB498E008D280C /* xcreds_lockscreen.sh */; };
+		76930DF530CB498E008D280C /* com.twocanoes.xcreds_screenlock.plist in Resources */ = {isa = PBXBuildFile; fileRef = 76930DEC30CB498E008D280C /* com.twocanoes.xcreds_screenlock.plist */; };
+		76930E3030CB4E2A008D280C /* curtains in copy binary */ = {isa = PBXBuildFile; fileRef = 76930DED30CB498E008D280C /* curtains */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		76A247552C22747400859E0A /* CryptoTokenKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76A247542C22747400859E0A /* CryptoTokenKit.framework */; };
 		76A247582C22747400859E0A /* Token.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A247572C22747400859E0A /* Token.swift */; };
 		76A2475A2C22747400859E0A /* TokenDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A247592C22747400859E0A /* TokenDriver.swift */; };
@@ -224,6 +229,8 @@
 		76A35FD22EAC0DC400099940 /* FDESetupHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A35FD12EAC0DC400099940 /* FDESetupHelper.swift */; };
 		76A35FD32EAC0DC400099940 /* FDESetupHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A35FD12EAC0DC400099940 /* FDESetupHelper.swift */; };
 		76A52FDB2CF625EC00591252 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7657DEBB2B35055F003A23DB /* Logger.swift */; };
+		76A5C38E30CF38C0005169A3 /* DateHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A5C38D30CF38C0005169A3 /* DateHelper.swift */; };
+		76A5C39130CF3DA7005169A3 /* DateHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A5C38D30CF38C0005169A3 /* DateHelper.swift */; };
 		76AB89E12A12FAF900529D90 /* OIDCLite in Frameworks */ = {isa = PBXBuildFile; productRef = 76AB89E02A12FAF900529D90 /* OIDCLite */; };
 		76AB89E32A12FB4900529D90 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 76AB89E22A12FB4900529D90 /* ArgumentParser */; };
 		76B040A428EFC788002A289B /* Helper+JWTDecode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B040A328EFC788002A289B /* Helper+JWTDecode.swift */; };
@@ -298,6 +305,8 @@
 		76DF1D5B2A2AD42C00770690 /* LocalCheckAndMigrate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760418DA2A13328C0051411B /* LocalCheckAndMigrate.swift */; };
 		76DF50B62A1C5EFF007BC708 /* DefaultsOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766FD60C2A1B06AC00C8F244 /* DefaultsOverride.swift */; };
 		76DF7FD52B50FA9A00B3B543 /* UpdatePasswordWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 76E466652B1A4C16006529B6 /* UpdatePasswordWindowController.xib */; };
+		76E10A3230CE26C700A00361 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E10A2F30CE26BC00A00361 /* AppState.swift */; };
+		76E10A3330CE26C700A00361 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E10A2F30CE26BC00A00361 /* AppState.swift */; };
 		76E3443A30C8BB1A00937FB7 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; };
 		76E3443B30C8BB1A00937FB7 /* ProductLicense.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		76E3443C30C8BB4200937FB7 /* ProductLicense.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76E3443730C8BAFD00937FB7 /* ProductLicense.framework */; };
@@ -491,6 +500,17 @@
 			name = "Copy LaunchDaemons Property Lists";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		76930E2F30CB4E19008D280C /* copy binary */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				76930E3030CB4E2A008D280C /* curtains in copy binary */,
+			);
+			name = "copy binary";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		76A247622C22747400859E0A /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 12;
@@ -646,6 +666,11 @@
 		7681FEC82A4CFEA200F91CD1 /* com.twocanoes.xcreds.plist */ = {isa = PBXFileReference; explicitFileType = text.plist.info; fileEncoding = 4; name = com.twocanoes.xcreds.plist; path = "Profile Manifest/com.twocanoes.xcreds.plist"; sourceTree = "<group>"; };
 		76833EF12D95D4B500375CA4 /* icon_64x64.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_64x64.png; sourceTree = "<group>"; };
 		76873E2E2A107736001418A9 /* DefaultsHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultsHelper.swift; sourceTree = "<group>"; };
+		76930DEB30CB498E008D280C /* com.twocanoes.xcreds_complete_usersetup.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = com.twocanoes.xcreds_complete_usersetup.plist; sourceTree = "<group>"; };
+		76930DEC30CB498E008D280C /* com.twocanoes.xcreds_screenlock.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = com.twocanoes.xcreds_screenlock.plist; sourceTree = "<group>"; };
+		76930DED30CB498E008D280C /* curtains */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = curtains; sourceTree = "<group>"; };
+		76930DEE30CB498E008D280C /* xcreds_lockscreen.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = xcreds_lockscreen.sh; sourceTree = "<group>"; };
+		76930DEF30CB498E008D280C /* xcreds_usersetup_complete.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = xcreds_usersetup_complete.sh; sourceTree = "<group>"; };
 		76A247532C22747400859E0A /* xcredstap.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = xcredstap.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		76A247542C22747400859E0A /* CryptoTokenKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CryptoTokenKit.framework; path = System/Library/Frameworks/CryptoTokenKit.framework; sourceTree = SDKROOT; };
 		76A247572C22747400859E0A /* Token.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Token.swift; sourceTree = "<group>"; };
@@ -654,6 +679,7 @@
 		76A2475D2C22747400859E0A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		76A2475E2C22747400859E0A /* tap.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = tap.entitlements; sourceTree = "<group>"; };
 		76A35FD12EAC0DC400099940 /* FDESetupHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FDESetupHelper.swift; sourceTree = "<group>"; };
+		76A5C38D30CF38C0005169A3 /* DateHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DateHelper.swift; path = XCredsLoginPlugIn/Helpers/DateHelper.swift; sourceTree = SOURCE_ROOT; };
 		76B040A328EFC788002A289B /* Helper+JWTDecode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Helper+JWTDecode.swift"; sourceTree = "<group>"; };
 		76BE1DA02ED526AC001A4BE8 /* GoogleLDAP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleLDAP.swift; sourceTree = "<group>"; };
 		76BEF7DB2871F5F00013E2A1 /* TCSReturnWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TCSReturnWindow.m; sourceTree = "<group>"; };
@@ -696,6 +722,7 @@
 		76DC0A7D288376BC007C42B2 /* TCSXCredsLoginOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCSXCredsLoginOverlayWindow.swift; sourceTree = "<group>"; };
 		76DC0A7F2883785A007C42B2 /* XCreds-Login-Overlay-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "XCreds-Login-Overlay-Info.plist"; sourceTree = SOURCE_ROOT; };
 		76DD6D122859978F00A700ED /* OIDCLite */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = OIDCLite; path = ../OIDCLite; sourceTree = "<group>"; };
+		76E10A2F30CE26BC00A00361 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = ProductLicense.xcodeproj; path = productlicense/ProductLicense.xcodeproj; sourceTree = "<group>"; };
 		76E466642B1A4C16006529B6 /* UpdatePasswordWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePasswordWindowController.swift; sourceTree = "<group>"; };
 		76E466652B1A4C16006529B6 /* UpdatePasswordWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UpdatePasswordWindowController.xib; sourceTree = "<group>"; };
@@ -945,6 +972,18 @@
 			path = auth_mech_fixup;
 			sourceTree = "<group>";
 		};
+		76930DF030CB498E008D280C /* usersetup */ = {
+			isa = PBXGroup;
+			children = (
+				76930DEB30CB498E008D280C /* com.twocanoes.xcreds_complete_usersetup.plist */,
+				76930DEC30CB498E008D280C /* com.twocanoes.xcreds_screenlock.plist */,
+				76930DED30CB498E008D280C /* curtains */,
+				76930DEE30CB498E008D280C /* xcreds_lockscreen.sh */,
+				76930DEF30CB498E008D280C /* xcreds_usersetup_complete.sh */,
+			);
+			path = usersetup;
+			sourceTree = "<group>";
+		};
 		76A247562C22747400859E0A /* tap */ = {
 			isa = PBXGroup;
 			children = (
@@ -962,6 +1001,7 @@
 			children = (
 				76634F362D05FFA3000A63E8 /* LogOnly.swift */,
 				76EAAFD62CEFE22000A5FEE3 /* XCredsUserSetup.swift */,
+				76A5C38D30CF38C0005169A3 /* DateHelper.swift */,
 				761B486B28A3575000C6A02B /* XCredsLoginDone.swift */,
 				7611CEC1288B96760063A644 /* XCredsEnableFDE.swift */,
 				7611CEBF288B75140063A644 /* XCredsCreateUser.swift */,
@@ -1082,6 +1122,8 @@
 		76EE069127FD1D00009E0F3A = {
 			isa = PBXGroup;
 			children = (
+				76E10A2F30CE26BC00A00361 /* AppState.swift */,
+				76930DF030CB498E008D280C /* usersetup */,
 				76E3442A30C8BAFC00937FB7 /* ProductLicense.xcodeproj */,
 				76F0D8532EBBECFF001DAC01 /* TCSTKSmartCard.h */,
 				76F0D8542EBBECFF001DAC01 /* TCSTKSmartCard.m */,
@@ -1355,6 +1397,7 @@
 				76A247622C22747400859E0A /* Embed Foundation Extensions */,
 				767916FD2E994E8C00D99062 /* Embed Helper Tools */,
 				767916FF2E994EC300D99062 /* Copy LaunchDaemons Property Lists */,
+				76930E2F30CB4E19008D280C /* copy binary */,
 			);
 			buildRules = (
 			);
@@ -1495,6 +1538,10 @@
 			files = (
 				76BEF8002872A3030013E2A1 /* loginwindow@2x.png in Resources */,
 				764297AE2D015AB800678928 /* SetupCardWindowController.xib in Resources */,
+				76930DF130CB498E008D280C /* xcreds_usersetup_complete.sh in Resources */,
+				76930DF230CB498E008D280C /* com.twocanoes.xcreds_complete_usersetup.plist in Resources */,
+				76930DF430CB498E008D280C /* xcreds_lockscreen.sh in Resources */,
+				76930DF530CB498E008D280C /* com.twocanoes.xcreds_screenlock.plist in Resources */,
 				766355D928711C51002E3867 /* defaults.plist in Resources */,
 				7613FDF7289E114F00340CCD /* loadpage.html in Resources */,
 				76CCF5452B12E478003F85E9 /* SelectLocalAccountWindowController.xib in Resources */,
@@ -1660,6 +1707,7 @@
 				7632E3A32873581100E37923 /* KeychainUtil.swift in Sources */,
 				76CCF5442B12E478003F85E9 /* SelectLocalAccountWindowController.swift in Sources */,
 				766D669A2E962133009CE2BF /* NSImage+String.swift in Sources */,
+				76A5C38E30CF38C0005169A3 /* DateHelper.swift in Sources */,
 				54848E8F2B47336D000DF420 /* KerbUtil.m in Sources */,
 				766D66922E962120009CE2BF /* NSFileManager+TCSRealHomeFolder.m in Sources */,
 				76BEF7DD2871F5F00013E2A1 /* TCSReturnWindow.m in Sources */,
@@ -1696,6 +1744,7 @@
 				7632909D2876674100CF8857 /* DataExtension.swift in Sources */,
 				766C602E2D3F409D0033E274 /* XCredsAudit.swift in Sources */,
 				7677908628908E40004E7085 /* WifiWindowController.swift in Sources */,
+				76E10A3230CE26C700A00361 /* AppState.swift in Sources */,
 				76E466662B1A4C16006529B6 /* UpdatePasswordWindowController.swift in Sources */,
 				766D66902E9620FA009CE2BF /* NSData+HexString.m in Sources */,
 				76EECCFD2873E9ED00483C66 /* VerifyLocalPasswordWindowController.swift in Sources */,
@@ -1811,6 +1860,7 @@
 				76F0D8552EBBECFF001DAC01 /* TCSTKSmartCard.m in Sources */,
 				76EE06AE27FD1DC3009E0F3A /* PrefKeys.swift in Sources */,
 				766D66AD2E9621EC009CE2BF /* TCTaskWrapperWithBlocks.m in Sources */,
+				76A5C39130CF3DA7005169A3 /* DateHelper.swift in Sources */,
 				767116B3284B045800CCD6FF /* KeychainUtil.swift in Sources */,
 				76CB907B2880E41E00C70D0C /* LogShim.swift in Sources */,
 				7657DEC92B350606003A23DB /* KlistUtil.swift in Sources */,
@@ -1864,6 +1914,7 @@
 				766D66992E962133009CE2BF /* NSImage+String.swift in Sources */,
 				76C661DB2D3975010005F2CD /* PinPromptWindowController.swift in Sources */,
 				766D667B2E961FDB009CE2BF /* LoggerHelper.swift in Sources */,
+				76E10A3330CE26C700A00361 /* AppState.swift in Sources */,
 				766D668F2E9620FA009CE2BF /* NSData+HexString.m in Sources */,
 				766355E5287148C1002E3867 /* Tokens.swift in Sources */,
 				7657DEC32B3505CB003A23DB /* ADLDAPPing.swift in Sources */,
@@ -1973,7 +2024,7 @@
 				CODE_SIGN_ENTITLEMENTS = "XCreds AutoFill/XCreds_AutoFill.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2012,7 +2063,7 @@
 				CODE_SIGN_ENTITLEMENTS = "XCreds AutoFill/XCreds_AutoFill.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2043,7 +2094,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_ENTITLEMENTS = "XCreds AutoFill Extension/XCreds_AutoFill_Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2079,7 +2130,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_ENTITLEMENTS = "XCreds AutoFill Extension/XCreds_AutoFill_Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2107,7 +2158,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2124,7 +2175,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2144,7 +2195,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2170,7 +2221,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2190,7 +2241,7 @@
 				CODE_SIGN_ENTITLEMENTS = XCreds/xCreds.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2224,7 +2275,7 @@
 				CODE_SIGN_ENTITLEMENTS = XCreds/xCreds.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2257,7 +2308,7 @@
 			buildSettings = {
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2271,7 +2322,7 @@
 			buildSettings = {
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2288,7 +2339,7 @@
 				CODE_SIGN_ENTITLEMENTS = tap/tap.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2322,7 +2373,7 @@
 				CODE_SIGN_ENTITLEMENTS = tap/tap.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2355,7 +2406,7 @@
 				CODE_SIGN_ENTITLEMENTS = "XCreds Login Overlay/XCreds_Login_Overlay.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2386,7 +2437,7 @@
 				CODE_SIGN_ENTITLEMENTS = "XCreds Login Overlay/XCreds_Login_Overlay.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2442,7 +2493,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -2508,7 +2559,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -2543,7 +2594,7 @@
 				CODE_SIGN_ENTITLEMENTS = XCreds/xCreds.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";
@@ -2580,7 +2631,7 @@
 				CODE_SIGN_ENTITLEMENTS = XCreds/xCreds.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9304;
+				CURRENT_PROJECT_VERSION = 9358;
 				DEVELOPMENT_TEAM = UXP6YEHSPW;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(PROJECT_DIR)";

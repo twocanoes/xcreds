@@ -412,7 +412,7 @@ class TokenManager:DSQueryable {
 
         
         var availablePrecreatedUser:ODRecord?
-        if DefaultsOverride.standard.bool(forKey: PrefKeys.precreateUserAccounts.rawValue)==true, var nonSystemUsers = nonSystemUsers, let prefix = DefaultsOverride.standard.string(forKey: PrefKeys.precreateUserPrefix.rawValue){
+        if DefaultsOverride.standard.bool(forKey: PrefKeys.precreateUsersEnabled.rawValue)==true, var nonSystemUsers = nonSystemUsers, let prefix = DefaultsOverride.standard.string(forKey: PrefKeys.precreateUserPrefix.rawValue){
             
             TCSLogWithMark("checking for available precreate user.")
 

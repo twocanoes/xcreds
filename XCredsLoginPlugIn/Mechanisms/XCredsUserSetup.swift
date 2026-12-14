@@ -25,88 +25,86 @@ class XCredsUserSetup: XCredsBaseMechanism{
             }
         }
         TCSLogWithMark("checking to see if need precreate accounts")
+        
+        let namePrefix = DefaultsOverride.standard.string(forKey:PrefKeys.precreateUserPrefix.rawValue) ?? "xcuser"
 
-        if DefaultsOverride.standardOverride.bool(forKey: PrefKeys.precreateUserAccounts.rawValue)==true{
-            TCSLogWithMark("checking to see if need precreate accounts in DS")
+        
+        
+        if DateHelper.shouldPrecreateUsers()==true{
+            TCSLogWithMark("precreating accounts")
             
-            let namePrefix = DefaultsOverride.standard.string(forKey:PrefKeys.precreateUserPrefix.rawValue) ?? "xcuser"
-            
-            let availablePrecreated = PasswordUtils().availablePrecreatedAccounts(prefix: namePrefix)
-            if availablePrecreated.count == 0 {
-                var i = 1
-
-                while true{
-                    let currName = "\(namePrefix)\(i)"
+            var i = 1
+            while true{
+                let currName = "\(namePrefix)\(i)"
+                
+                do {
+                    TCSLogWithMark("looking for \(currName)")
                     
-                    do {
-                        TCSLogWithMark("looking for \(currName)")
-
-                        let odRecord = try PasswordUtils.getLocalRecord(currName)
-                        TCSLogWithMark("looking for _xcreds_oidc_iss")
-
-                        let _ = try odRecord.values(forAttribute: "dsAttrTypeNative:_xcreds_oidc_iss") as? [String]
-                        TCSLogWithMark("found")
-
-                        i = i + 1
+                    let _ = try PasswordUtils.getLocalRecord(currName)
+                    
+                    TCSLogWithMark("found \(currName)")
+                    i = i + 1
+                    
+                }
+                catch{
+                    var defaultKeychain: SecKeychain? = nil
+                    SecKeychainCopyDefault(&defaultKeychain)
+                    
+                    
+                    TCSLogWithMark("need to create user \(currName)")
+                    
+                    var password:String = ""
+                    
+                    var systemKeychain: SecKeychain?
+                    var status = SecKeychainOpen("/Library/Keychains/System.keychain", &systemKeychain)
+                    
+                    
+                    if status != 0 {
+                        TCSLogWithMark("open keychain error: \(status)")
                     }
-                    catch{
-                        var defaultKeychain: SecKeychain? = nil
-                        SecKeychainCopyDefault(&defaultKeychain)
-
+                    status = SecKeychainSetDefault(systemKeychain)
+                    NSLog(SecCopyErrorMessageString(status, nil) as String? ?? "")
+                    
+                    // Ensure default keychain gets reset at end of scope
+                    
+                    
+                    if let systemKeychain = systemKeychain{
                         
-                        TCSLogWithMark("need to create")
-                        
-                        var password:String = ""
-                        
-                        var systemKeychain: SecKeychain?
-                        var status = SecKeychainOpen("/Library/Keychains/System.keychain", &systemKeychain)
-                        
-                        
-                        if status != 0 {
-                            TCSLogWithMark("open keychain error: \(status)")
-                        }
-                        status = SecKeychainSetDefault(systemKeychain)
-                        NSLog(SecCopyErrorMessageString(status, nil) as String? ?? "")
-
-                        // Ensure default keychain gets reset at end of scope
-
-
-                        if let systemKeychain = systemKeychain{
-                            
-                            if let precreatedUserAccountPassword = KeychainUtil().findPassword(serviceName: "xcreds", accountName: "precreated_password", keychain: systemKeychain){
-                                TCSLogWithMark("Found precreated_password")
-                                password  = precreatedUserAccountPassword.password
-                            }
-                            else {
-                                TCSLogWithMark("Creating precreated_password")
-                                password = UUID().uuidString
-                                if KeychainUtil().updatePassword(serviceName: "xcreds", accountName: "precreated_password", pass: password, keychainPassword: nil, setACL: false)==false {
-                                    
-                                    TCSLogErrorWithMark("error setting precreated_password")
-                                    
-                                }
-                            }
-                            TCSLogWithMark("setting kAuthorizationEnvironment to precreate user account")
-
-                            self.setContextString(type: kAuthorizationEnvironmentUsername, value: currName)
-                            self.setContextString(type: kAuthorizationEnvironmentPassword, value: password)
-                            self.setHint(type: .shouldPrecreateUserAccount,hint:true as NSSecureCoding)
-                            setHint(type: .user, hint:  currName as NSSecureCoding)
-                            setHint(type: .pass, hint: password as NSSecureCoding)
-                            TCSLogWithMark()
-                            setupLaunchdItems()
-                            TCSLogWithMark("set up local record to be created.")
-                            SecKeychainSetDefault(defaultKeychain)
-
-                            let _ = allowLogin()
-                            
-                            return;
+                        if let precreatedUserAccountPassword = KeychainUtil().findPassword(serviceName: "xcreds", accountName: "precreated_password", keychain: systemKeychain){
+                            TCSLogWithMark("Found precreated_password")
+                            password  = precreatedUserAccountPassword.password
                         }
                         else {
-                            TCSLogErrorWithMark("No access to system keychain")
+                            TCSLogWithMark("Creating precreated_password")
+                            password = UUID().uuidString
+                            if KeychainUtil().updatePassword(serviceName: "xcreds", accountName: "precreated_password", pass: password, keychainPassword: nil, setACL: true)==false {
+                                
+                                TCSLogErrorWithMark("error setting precreated_password")
+                                
+                            }
                         }
+                        TCSLogWithMark("setting kAuthorizationEnvironment to precreate user account")
+                        
+                        self.setContextString(type: kAuthorizationEnvironmentUsername, value: currName)
+                        self.setContextString(type: kAuthorizationEnvironmentPassword, value: password)
+                        self.setHint(type: .shouldPrecreateUserAccount,hint:true as NSSecureCoding)
+                        setHint(type: .user, hint:  currName as NSSecureCoding)
+                        setHint(type: .pass, hint: password as NSSecureCoding)
+                        TCSLogWithMark()
+                        setupLaunchdItems()
+                        TCSLogWithMark("set up local record to be created.")
+                        SecKeychainSetDefault(defaultKeychain)
+                        
+                        let _ = allowLogin()
+                        
+                        return;
                     }
+                    else {
+                        TCSLogErrorWithMark("No access to system keychain")
+                    }
+                    
                 }
+                
             }
         }
         TCSLogWithMark()
@@ -216,7 +214,7 @@ class XCredsUserSetup: XCredsBaseMechanism{
 
     func setupLaunchdItems(){
         TCSLogWithMark()
-        let bundle = Bundle(path: "/Applications/XCreds.app")
+        let bundle = Bundle.findBundleWithName(name: "XCreds")
         let completeUserSetup = bundle?.path(forResource: "com.twocanoes.xcreds_complete_usersetup", ofType: "plist")
         
         let screenLock = bundle?.path(forResource: "com.twocanoes.xcreds_screenlock", ofType: "plist")

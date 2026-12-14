@@ -16,7 +16,7 @@ struct xcreds:ParsableCommand {
 
     static var configuration = CommandConfiguration(
         abstract: "Command line interface for XCreds.",
-        subcommands: [Status.self,ImportRFIDUsers.self, ShowTemplate.self,SetRFIDUser.self, ShowRFIDUser.self,ShowRFIDUsers.self, RemoveRFIDUser.self,SetAdminUser.self,ShowAdminUser.self, ClearAdminUser.self,ClearRFIDUsers.self, ListReaders.self,RFIDListener.self, ClearSecrets.self, ClearTokensFromKeychain.self, ClearDSEntries.self, RunApp.self],
+        subcommands: [Status.self,ImportRFIDUsers.self, PrecreateAccounts.self,SetRFIDUser.self, ShowRFIDUser.self,ShowRFIDUsers.self, RemoveRFIDUser.self,SetAdminUser.self,ShowAdminUser.self, ClearAdminUser.self,ClearRFIDUsers.self, ListReaders.self,RFIDListener.self, ClearSecrets.self, ClearTokensFromKeychain.self, ClearDSEntries.self, RunApp.self],
         defaultSubcommand: RunApp.self)
 
 }
@@ -876,6 +876,7 @@ extension xcreds {
         }
 
     }
+    
     struct ShowTemplate:ParsableCommand {
         static var configuration = CommandConfiguration(abstract: "Template for importing RFID users. The header row is optional. PIN and UID can be left blank but must contain commas with empty values as show below. John Doe has all values, Sam Doe does not have a PIN, and Jane Doe does not have a PIN or a UID (UID will be automatically selected when the user account is created)")
 
@@ -892,6 +893,27 @@ extension xcreds {
 
     }
 
+}
+@available(macOS, deprecated: 11)
+extension xcreds {
+    struct PrecreateAccounts:ParsableCommand {
+        static var configuration = CommandConfiguration(abstract: "Precreate accounts.")
+
+        func run() throws {
+            TCSUnifiedLogger.shared().suppressDebug=true
+
+            if geteuid() != 0  {
+                print("This operation requires root. Please run with sudo.")
+                NSApplication.shared.terminate(self)
+
+            }
+
+            if var currentAppState = try? XCredsAppState.shared.currentAppState(){
+                currentAppState.precreateUserActivate=true
+                try? XCredsAppState.shared.updateAppState(appState: currentAppState)
+            }
+        }
+    }
 }
 
 @available(macOS, deprecated: 11)

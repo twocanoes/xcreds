@@ -12,6 +12,7 @@ import Network
         case usernamePassword
     }
     var timer:Timer?
+    var stateTimer:Timer? = nil
     let checkADLog = "checkADLog"
     var loginWindowType = LoginWindowType.cloud
     var mainLoginWindowController:MainLoginWindowController?
@@ -41,6 +42,7 @@ import Network
     @objc func tearDown() {
         TCSLogWithMark("Got teardown request")
 
+        
      
     }
 
@@ -203,6 +205,17 @@ import Network
     @objc override func run() {
         TCSLogWithMark("~~~~~~~~~~~~~~~~~~~ XCredsLoginMechanism mech starting ~~~~~~~~~~~~~~~~~~~")
         
+        if stateTimer == nil {
+            stateTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true, block: { timer in
+                TCSLogWithMark("checking state to see if we need to create accounts")
+                if DateHelper.shouldPrecreateUsers(){
+                    TCSLogWithMark("need to create accounts. Trying...")
+                    
+                    self.denyLogin(message: "")
+                    return
+                }
+            })
+        }
 
         loginWebViewController=nil
         signInViewController=nil
@@ -212,7 +225,7 @@ import Network
         let shouldPrecreateUserAccount = self.getHint(type: .shouldPrecreateUserAccount) as? Bool
         
         if shouldPrecreateUserAccount==true {
-            super.allowLogin()
+            allowLogin()
             return
         }
 
@@ -247,7 +260,7 @@ import Network
                         }
                         self.setContextString(type: kAuthorizationEnvironmentUsername, value: adminUser.username)
                         self.setContextString(type: kAuthorizationEnvironmentPassword, value: adminUser.password)
-                        super.allowLogin()
+                        self.allowLogin()
                         return
                         
                     }
@@ -276,7 +289,7 @@ import Network
         
         if useAutologin()   {
             os_log("Using autologin", log: checkADLog, type: .debug)
-            super.allowLogin()
+            allowLogin()
             return
         }
         if mainLoginWindowController == nil {
@@ -349,7 +362,7 @@ import Network
             TCSLogWithMark("Run dict = \(runDict.debugDescription)")
         }
         
-        if let errorMessage = getContextString(type: "ErrorMessage"){
+        if let errorMessage = getContextString(type: "ErrorMessage"), errorMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false{
             TCSLogWithMark("Sticky error message = \(errorMessage)")
             
             let alert = NSAlert()
@@ -373,6 +386,8 @@ import Network
     override func allowLogin() {
         TCSLogWithMark("Allowing Login")
 
+        stateTimer?.invalidate()
+        stateTimer=nil
         if loginWebViewController != nil || signInViewController != nil {
             TCSLogWithMark("Dismissing loginWindowWindowController")
 
@@ -387,6 +402,9 @@ import Network
 
     }
     override func denyLogin(message:String?) {
+        stateTimer?.invalidate()
+        stateTimer=nil
+
         loginWebViewController?.loadPage()
         TCSLog("***************** DENYING LOGIN FROM LOGIN MECH ********************");
         super.denyLogin(message: message)

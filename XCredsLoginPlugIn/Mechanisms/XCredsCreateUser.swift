@@ -166,6 +166,12 @@ class XCredsCreateUser: XCredsBaseMechanism {
             let currentDate = ISO8601DateFormatter().string(from: Date())
             customAttributes["dsAttrTypeNative:\(metaPrefix)_creationDate"] = currentDate
 
+            let shouldPrecreateUserAccount = self.getHint(type: .shouldPrecreateUserAccount) as? Bool
+            
+            if shouldPrecreateUserAccount==true {
+                customAttributes["dsAttrTypeNative:\(metaPrefix)_precreated_account"] = "true"
+            }
+
 
             guard let xcredsFirst=xcredsFirst, let xcredsLast = xcredsLast else {
                 TCSLogErrorWithMark("first or last name not defined. bailing")

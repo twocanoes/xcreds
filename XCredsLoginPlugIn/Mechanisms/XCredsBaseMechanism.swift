@@ -641,7 +641,10 @@ import OpenDirectory
             return nil
         }
 
-        return String(bytesNoCopy: value!.pointee.data!, length: value!.pointee.length, encoding: .utf8, freeWhenDone: false)
+        if value!.pointee.length == 0 {
+            return nil
+        }
+        return String(bytesNoCopy: value!.pointee.data!, length: value!.pointee.length-1, encoding: .utf8, freeWhenDone: false)
     }
 
     func runDict() -> Dictionary<String, Any>? {

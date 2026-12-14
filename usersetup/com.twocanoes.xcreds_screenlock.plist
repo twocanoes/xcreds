@@ -6,7 +6,7 @@
 	<string>com.twocanoes.xcreds_screenlock</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Applications/XCreds.app/Contents/Resources/xcreds_lockscreen.sh</string>
+		<string>/Library/Security/SecurityAgentPlugins/XCredsLoginPlugin.bundle/Contents/Resources/xcreds_lockscreen.sh</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
