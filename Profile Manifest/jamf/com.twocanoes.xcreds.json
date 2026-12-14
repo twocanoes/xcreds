@@ -1,6 +1,6 @@
 {
     "title": "XCreds (com.twocanoes.xcreds)",
-    "description": "XCreds 6.0 (9363) OAuth Settings",
+    "description": "XCreds 6.0 (9364) OAuth Settings",
     "properties": {
         "ADDomain": {
             "type": "string",
@@ -1587,6 +1587,76 @@
                 }
             ],
             "property_order": 615
+        },
+        "precreateUsersEnabled": {
+            "type": "boolean",
+            "title": "Pre-create Users Enabled",
+            "default": false,
+            "description": "Enable the Pre-creation of user accounts to speed up initial login",
+            "links": [
+                {
+                    "rel": "More information",
+                    "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
+                }
+            ],
+            "property_order": 620
+        },
+        "precreateUserCount": {
+            "type": "integer",
+            "title": "Pre-create User count",
+            "default": 5,
+            "description": "Number of user accounts to pre-create (Integer).",
+            "links": [
+                {
+                    "rel": "More information",
+                    "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
+                }
+            ],
+            "property_order": 625
+        },
+        "precreateLimitFrom": {
+            "type": "integer",
+            "title": "Pre-create Limit From",
+            "default": 0,
+            "description": "The beginning hour when pre-created accunts can be created.",
+            "links": [
+                {
+                    "rel": "More information",
+                    "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
+                }
+            ],
+            "property_order": 630
+        },
+        "precreateLimitTo": {
+            "type": "integer",
+            "title": "Pre-create Limit To",
+            "default": 23,
+            "description": "The ending hour when pre-created accunts can be created.",
+            "links": [
+                {
+                    "rel": "More information",
+                    "href": "https://twocanoes.com/knowledge-base/xcreds-admin-guide/#preferences"
+                }
+            ],
+            "property_order": 635
+        },
+        "precreateDays": {
+            "type": "array",
+            "items": {
+                "type": "boolean"
+            },
+            "title": "Pre-create Days",
+            "default": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "description": "List of booleans for days of week allowed to pre-create users. Must be an array of 7 boolean values (Su-Sa)",
+            "property_order": 640
         }
     }
 }
