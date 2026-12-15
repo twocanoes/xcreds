@@ -1,3 +1,10 @@
+## tag-6.0(9365) (2026-12-14)
+
+*  updated manifest for new keys [View](https://github.com/twocanoes/xcreds/commit/139aa117b31558908d9612e3b59ac1545fe59672)
+*  updated manifest for new keys [View](https://github.com/twocanoes/xcreds/commit/e6ea4eb426dec8823dc873bc0f1c14dc8edbced3)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/957fef5164470bab12dbaac36f000d9f313aedb6)
+
+
 ## tag-6.0(9364) (2026-12-14)
 
 *  added sample profile for precreate user [View](https://github.com/twocanoes/xcreds/commit/0a6a515564b1bfa02460a92eff75e2b41177bb12)
