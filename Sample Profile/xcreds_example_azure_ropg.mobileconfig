@@ -28,7 +28,7 @@
 			<key>shouldUseROPGForPasswordChangeChecking</key>
 			<true/>
 			<key>clientSecret</key>
-			<string>[REDACTED]</string>
+			<string>5487c4cd-949a-402d-9eee-ae8fb696b415</string>
 			<key>resource</key>
 			<string>https://graph.microsoft.com</string>
 		</dict>
