@@ -356,8 +356,9 @@ class ScheduleManager:NoMADUserSessionDelegate {
             nextADCheckTime=Date.distantPast
         case .ClockSkew:
             nextADCheckTime=Date.init(timeIntervalSinceNow: 60)
-        default:
+        case .AuthenticationFailure:
             kerberosPasswordInvalid=true
+        default:
             break
         }
         feedbackDelegate?.kerberosTicketCheckFailed(error)
