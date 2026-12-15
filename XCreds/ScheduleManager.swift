@@ -43,7 +43,7 @@ class ScheduleManager:NoMADUserSessionDelegate {
     var tokenManager=TokenManager()
     var nextADCheckTime = Date()
     var nextTokenCheckTime = Date()
-
+    var kerberosPasswordInvalid = false
     var timer:Timer?
     var kerberosPassword:String?
 
@@ -87,6 +87,11 @@ class ScheduleManager:NoMADUserSessionDelegate {
     func checkADPasswordExpire(password:String) {
         TCSLogWithMark()
 
+        if kerberosPasswordInvalid == true {
+            TCSLogWithMark("Had a failure with last attempt, so waiting until the user changes it to start checking again.")
+            return
+
+        }
         let adDomainFromPrefs = DefaultsOverride.standardOverride.string(forKey: PrefKeys.aDDomain.rawValue)
         var allDomainsFromPrefs = DefaultsOverride.standardOverride.array(forKey: PrefKeys.additionalADDomainList.rawValue)  as? [String] ?? []
 
@@ -154,6 +159,7 @@ class ScheduleManager:NoMADUserSessionDelegate {
                 let newPassword = newPassword["updatedPassword"] {
                 TCSLogWithMark("new kerb password received:")
                 self.kerberosPassword=newPassword
+                self.kerberosPasswordInvalid=false
             }
         })
 
@@ -351,6 +357,7 @@ class ScheduleManager:NoMADUserSessionDelegate {
         case .ClockSkew:
             nextADCheckTime=Date.init(timeIntervalSinceNow: 60)
         default:
+            kerberosPasswordInvalid=true
             break
         }
         feedbackDelegate?.kerberosTicketCheckFailed(error)
