@@ -1,3 +1,9 @@
+## tag-6.0(9372) (2026-12-14)
+
+*  fixed ropg at login wndow; network off main thread [View](https://github.com/twocanoes/xcreds/commit/e41c089c77d37fc8dfeb82f6b2f51902f065d24b)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/111b756dcf19b5a8cff1fdf4e322dbc664aa31a9)
+
+
 ## tag-6.0(9365) (2026-12-14)
 
 *  updated manifest for new keys [View](https://github.com/twocanoes/xcreds/commit/139aa117b31558908d9612e3b59ac1545fe59672)
