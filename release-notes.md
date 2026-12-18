@@ -1,3 +1,8 @@
+## tag-6.0(9380) (2026-12-17)
+
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/8a7ec6226c73008b0330b022a8a176da10c1b05a)
+
+
 ## tag-6.0(9379) (2026-12-17)
 
 *  added ad password checking suspending if password incorrect [View](https://github.com/twocanoes/xcreds/commit/f45b1e29b53a0f0e6a69d0d8c77b55c6d36a3521)
