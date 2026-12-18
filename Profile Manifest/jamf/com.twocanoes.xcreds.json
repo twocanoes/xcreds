@@ -1,6 +1,6 @@
 {
     "title": "XCreds (com.twocanoes.xcreds)",
-    "description": "XCreds 6.0 (9383) OAuth Settings",
+    "description": "XCreds 6.0 (9384) OAuth Settings",
     "properties": {
         "ADDomain": {
             "type": "string",
