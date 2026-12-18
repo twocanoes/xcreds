@@ -16,7 +16,7 @@ struct xcreds:ParsableCommand {
 
     static var configuration = CommandConfiguration(
         abstract: "Command line interface for XCreds.",
-        subcommands: [Status.self,ImportRFIDUsers.self, PrecreateAccounts.self,SetRFIDUser.self, ShowRFIDUser.self,ShowRFIDUsers.self, RemoveRFIDUser.self,SetAdminUser.self,ShowAdminUser.self, ClearAdminUser.self,ClearRFIDUsers.self, ListReaders.self,RFIDListener.self, ClearSecrets.self, ClearTokensFromKeychain.self, ClearDSEntries.self, RunApp.self],
+        subcommands: [Status.self,ImportRFIDUsers.self, PrecreateAccounts.self,SetRFIDUser.self, ShowRFIDUser.self,ShowRFIDUsers.self, RemoveRFIDUser.self,SetAdminUser.self,ShowAdminUser.self, ClearAdminUser.self,ClearRFIDUsers.self, Autologin.self, ListReaders.self,RFIDListener.self, ClearSecrets.self, ClearTokensFromKeychain.self, ClearDSEntries.self, RunApp.self],
         defaultSubcommand: RunApp.self)
 
 }
@@ -894,6 +894,112 @@ extension xcreds {
     }
 
 }
+@available(macOS, deprecated: 11)
+extension xcreds {
+    struct Autologin:ParsableCommand {
+        static var configuration = CommandConfiguration(abstract: "Setup autologin for a user. The password is check against an existing user and saved in the system keychain.")
+        
+        @Argument(parsing: .allUnrecognized)
+        var other: [String] = []
+
+        @Option(help: "Set Password. Use - read from stdin.")
+        var password:String?
+
+        @Option(help: "username")
+        var username:String?
+
+        @Flag(help: "Status") var status:Bool = false
+
+        
+        @Flag(help: "Clear autologin") var clearPassword:Bool = false
+
+        func run() throws {
+            let keychain = try? KeychainUtil().systemKeychain()
+
+           
+            if status==true {
+                
+                if let passwordItem = KeychainUtil().findPassword(serviceName: "xcreds-autologin", accountName:nil, keychain: keychain) {
+                    let username = passwordItem.username
+                    let password = passwordItem.password
+                    
+                    do {
+                        print("checking password")
+
+                        let record = try PasswordUtils.getLocalRecord(username)
+                        print("found \(username) in keychain for autologin")
+
+                        try record.verifyPassword(password)
+                        print("local password verified")
+
+                    }
+                    catch{
+                        print("autologin user not found or password error.")
+                        xcreds.Autologin.exit(withError: ExitCode.failure)
+
+                    }
+
+                }
+                else {
+                    print("autologin user not set.")
+                    xcreds.Autologin.exit(withError: ExitCode.failure)
+                }
+            }
+            else if var password=password, let username=username{
+                
+                if password=="-"{
+                    let p = readLine(strippingNewline: true)
+                    if let p = p {
+                        password = p
+                    }
+
+                }
+                
+                if let keychain = keychain {
+                    let _ =  KeychainUtil().clearPasswords(serviceName: "xcreds-autologin", keychain: keychain)
+                    //verify password
+                    do {
+                        
+                        let record = try PasswordUtils.getLocalRecord(username)
+                        try record.verifyPassword(password)
+                        
+                    
+                    }
+                    
+                    catch{
+                        print("error setting password:\(error)")
+                        xcreds.Autologin.exit(withError: ExitCode.failure)
+                    }
+                    if let _ = KeychainUtil().setPassword(serviceName: "xcreds-autologin", accountName: username, pass: password, keychainPassword: nil, keychain: keychain) {
+                        print("Password set")
+                        
+                    }
+                    else {
+                        print("Error setting password for Autologin in system keychain")
+                        xcreds.Autologin.exit(withError: ExitCode.failure)
+
+                    }
+                }
+                else {
+                    print("error clearing prior password")
+                    xcreds.Autologin.exit(withError: ExitCode.failure)
+
+                }
+                
+            }
+            else if clearPassword==true {
+                if KeychainUtil().clearPasswords(serviceName: "xcreds-autologin", keychain: keychain){
+                    print("password cleared")
+                    }
+                else {
+                    print("password clear error. please check the system keychain and try again.")
+                    xcreds.Autologin.exit(withError: ExitCode.failure)
+                }
+            }
+        }
+    }
+}
+
 @available(macOS, deprecated: 11)
 extension xcreds {
     struct PrecreateAccounts:ParsableCommand {

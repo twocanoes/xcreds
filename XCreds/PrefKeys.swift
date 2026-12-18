@@ -18,6 +18,8 @@ enum PrefKeys: String {
     case precreateLimitFrom
     case precreateLimitTo
     case precreateDays
+    case enableAutologin
+    case disableAutologin
     case shouldUseROPGForPasswordChangeChecking
     case shouldUseLDAPForPasswordChangeChecking
     case shouldUseROPGForMenuLogin

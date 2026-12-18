@@ -112,6 +112,31 @@ import Network
                 }
             }
         }
+        
+        //check for our own autologin user
+        let keychain = try? KeychainUtil().systemKeychain()
+
+        if let passwordItem = KeychainUtil().findPassword(serviceName: "xcreds-autologin", accountName:nil, keychain: keychain) {
+            let username = passwordItem.username
+            let password = passwordItem.password
+            
+            do {
+                TCSLogWithMark("checking password")
+                
+                let record = try PasswordUtils.getLocalRecord(username)
+                TCSLogWithMark("found \(username) in keychain for autologin")
+                
+                try record.verifyPassword(password)
+                TCSLogWithMark("local password verified, enabling autologin")
+                setContextString(type: kAuthorizationEnvironmentUsername, value: username)
+                setContextString(type: kAuthorizationEnvironmentPassword, value: password)
+                return true
+
+            }
+            catch{
+                TCSLogWithMark("error autologin user: \(error)")
+            }
+        }
         return false
     }
     fileprivate func getEFIUUID() -> String? {
