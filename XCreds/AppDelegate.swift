@@ -897,21 +897,20 @@ extension xcreds {
 @available(macOS, deprecated: 11)
 extension xcreds {
     struct Autologin:ParsableCommand {
-        static var configuration = CommandConfiguration(abstract: "Setup autologin for a user. The password is check against an existing user and saved in the system keychain.")
+        static var configuration = CommandConfiguration(abstract: "Automaticslly login with a user at the XCreds login window. The specified password is checked against the specified user account and saved in the system keychain.")
         
-        @Argument(parsing: .allUnrecognized)
-        var other: [String] = []
+
+        
+        @Option(help: "Set username. This local user must exist.")
+        var username:String?
 
         @Option(help: "Set Password. Use - read from stdin.")
         var password:String?
 
-        @Option(help: "username")
-        var username:String?
-
-        @Flag(help: "Status") var status:Bool = false
+        @Flag(help: "Get status of autologin. The system keychain is checked for the autologin user and password and verified.") var status:Bool = false
 
         
-        @Flag(help: "Clear autologin") var clearPassword:Bool = false
+        @Flag(help: "Clear autologin information from the system keychain. This disables autologin.") var clearPassword:Bool = false
 
         func run() throws {
             let keychain = try? KeychainUtil().systemKeychain()
