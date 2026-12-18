@@ -1,3 +1,12 @@
+## tag-6.0(9379) (2026-12-17)
+
+*  added ad password checking suspending if password incorrect [View](https://github.com/twocanoes/xcreds/commit/f45b1e29b53a0f0e6a69d0d8c77b55c6d36a3521)
+*  added ad password checking suspending if password incorrect [View](https://github.com/twocanoes/xcreds/commit/1bb235a7b0c9842cfdc5d6a1562ffe41b242e660)
+*  updated chanages to manifest [View](https://github.com/twocanoes/xcreds/commit/bb94e291ad01fc6d41b2a984966a14b64c811712)
+*  added autologin user [View](https://github.com/twocanoes/xcreds/commit/653c2b172b0d3cf0800baa29644cb1f5d7478229)
+*  updated build number, manifest and other build files [View](https://github.com/twocanoes/xcreds/commit/50bd504fe3225802387de0558b7a8a55eefb2608)
+
+
 ## tag-6.0(9372) (2026-12-14)
 
 *  fixed ropg at login wndow; network off main thread [View](https://github.com/twocanoes/xcreds/commit/e41c089c77d37fc8dfeb82f6b2f51902f065d24b)
